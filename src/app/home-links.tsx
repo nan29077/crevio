@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { Fragment, useRef, useState } from "react";
 import { Download } from "lucide-react";
+import { companyRows } from "@/components/company-info";
 import { Dialog } from "@/components/ui/dialog";
 import type { ShortsMarketFooterSettings } from "@/lib/schema";
 import s from "./tower.module.css";
@@ -14,26 +15,15 @@ const labels = ["이용약관", "개인정보처리방침", "사업자 정보"] 
 type Panel = typeof labels[number];
 
 function BusinessInfo({ company }: { company: ShortsMarketFooterSettings }) {
-  const rows = [
-    ["상호", company.company_name],
-    ["대표자", company.representative],
-    ["사업자등록번호", company.business_number],
-    ["주소", company.address],
-    ["연락처", company.contact, company.contact && `tel:${company.contact.replace(/[^0-9+]/g, "")}`],
-    ["이메일", company.email, company.email && `mailto:${company.email}`],
-  ];
   return (
-    <>
-      <dl className={s.company}>
-        {rows.map(([label, value, href]) => value && (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{href ? <a href={href}>{value}</a> : value}</dd>
-          </div>
-        ))}
-      </dl>
-      {!company.business_number && <p className="mt-4 text-sm text-gray-600">사업자등록번호가 아직 등록되지 않았습니다.</p>}
-    </>
+    <dl className={s.company}>
+      {companyRows(company).map(({ label, value, href }) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

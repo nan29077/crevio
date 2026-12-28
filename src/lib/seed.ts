@@ -162,10 +162,10 @@ export function defaultCafe24Settings() {
 /** 숏폼마켓 푸터 기본 설정 */
 export function defaultShortsMarketFooter() {
   return {
-    company_name: BRAND_NAME,
-    business_number: "",
-    representative: "",
-    address: "",
+    company_name: "(주)제이원컴퍼니",
+    business_number: "743-81-03985",
+    representative: "정지원",
+    address: "경기도 남양주시 화도읍 마석중앙로 95, 402호",
     contact: "",
     email: "",
     copyright: `© ${BRAND_EN}. All rights reserved.`,
@@ -173,14 +173,19 @@ export function defaultShortsMarketFooter() {
   };
 }
 
-// 관리자 지정 정보와 기존 거래 원본은 보존하고 이전 설치의 초기 표시값만 갱신한다.
+// 관리자 지정 정보와 기존 거래 원본은 보존하고, 사업자등록번호가 없는 이전 설치의 초기 표시값만 갱신한다.
 export function marketFooter(settings?: ShortsMarketFooterSettings): ShortsMarketFooterSettings {
   const defaults = defaultShortsMarketFooter();
   if (!settings) return defaults;
   return {
     ...settings,
-    company_name: settings.company_name === "셀러브리티" && !settings.business_number
-      ? defaults.company_name : settings.company_name,
+    ...(!settings.business_number && {
+      company_name: ["", "셀러브리티", BRAND_NAME].includes(settings.company_name)
+        ? defaults.company_name : settings.company_name,
+      business_number: defaults.business_number,
+      representative: settings.representative || defaults.representative,
+      address: settings.address || defaults.address,
+    }),
     copyright: settings.copyright === "© Celebrity. All rights reserved."
       ? defaults.copyright : settings.copyright,
   };
