@@ -1,5 +1,5 @@
-/** public/avatars/01.webp부터 이어지는 캐릭터 그림의 수 */
-const CHARACTERS = 30;
+/** public/avatars/01.webp부터 이어지는 캐릭터 그림의 수. K라이브박스의 회원 50종과 셀러 30종을 그대로 쓴다. */
+const CHARACTERS = 80;
 
 /**
  * 회원의 프로필 캐릭터. 회원 번호가 무작위라 캐릭터도 무작위로 정해지고,
