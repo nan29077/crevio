@@ -149,7 +149,7 @@ export interface SiteRevenueStat {
 // 6.2 app_settings (key-value 단일 레코드로 묶음 관리) -------------------
 export interface AppSettings {
   partner_fee?: number;              // 파트너 멤버십 1회 결제 금액. 없으면 100만원
-  partner_referral_reward?: number;  // 파트너 추천 수당. 없으면 200만원
+  partner_referral_reward?: number;  // 파트너 추천 수당. 없으면 66만원
   min_payout_amount?: number;        // 최소 출금 신청 금액. 없으면 1만원
   site_stats_public?: boolean;       // 수익 현황 통계를 메인에 공개할지
   fees: Record<Role, FeeSetting>;
