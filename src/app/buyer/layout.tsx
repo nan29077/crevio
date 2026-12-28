@@ -1,3 +1,4 @@
+import { avatarOf } from "@/lib/avatar";
 import { BRAND_NAME } from "@/lib/brand";
 import { alertsFor } from "@/lib/alerts";
 import { getDb } from "@/lib/db";
@@ -14,7 +15,7 @@ export default async function BuyerLayout({ children }: { children: React.ReactN
   const user = await requireRole("buyer");
   const db = getDb();
   return (
-    <AppShell theme={db.settings.tower?.theme} nav={navForRole("buyer")} alerts={alertsFor(db, user)} userName={displayName(user)} roleLabel="구매자">
+    <AppShell theme={db.settings.tower?.theme} nav={navForRole("buyer")} alerts={alertsFor(db, user)} userName={displayName(user)} avatar={avatarOf(user.id)} roleLabel="구매자">
       {mailReady() && !user.email_verified_at && <VerifyNotice email={user.email} />}
       {children}
     </AppShell>

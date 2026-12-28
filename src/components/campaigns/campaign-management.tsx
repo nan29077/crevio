@@ -1,5 +1,7 @@
 "use client";
 
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import { useState, useTransition } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import type { AdCampaign, CampaignParticipation, CampaignDirectMessage } from "@/lib/schema";
@@ -177,9 +179,7 @@ function ParticipantRow({
       {/* 참여자 헤더 */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 min-w-0">
-          <div className="h-7 w-7 shrink-0 rounded-full bg-gradient-to-br from-rose-500 to-accent-600 flex items-center justify-center text-xs font-bold text-white">
-            {creatorName.slice(0, 1)}
-          </div>
+          <Avatar src={avatarOf(p.creator_id)} className="h-7 w-7" />
           <span className="font-semibold text-sm text-gray-800 truncate">{creatorName}</span>
           <span className={["inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold", participationStatusColor(p.status)].join(" ")}>
             {PARTICIPATION_STATUS_LABELS[p.status] ?? p.status}

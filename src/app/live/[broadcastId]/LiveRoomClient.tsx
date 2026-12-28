@@ -1,5 +1,6 @@
 "use client";
 
+import { Avatar } from "@/components/avatar";
 import { formatDateKo } from "@/lib/date";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -86,6 +87,7 @@ export default function LiveRoomClient({
   const room = useLiveRoom(broadcast.id, broadcast.status);
   const chats = room.messages.map((m) => ({
     id: m.id,
+    avatar: m.avatar,
     user: m.mine ? "나" : m.host ? `${m.name} (방송자)` : m.name,
     msg: m.text,
     time: new Date(m.at).toLocaleTimeString("ko-KR", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit" }),
@@ -269,7 +271,7 @@ export default function LiveRoomClient({
               <p className="py-5 text-center text-sm text-gray-600">{live ? "첫 채팅을 남겨 보세요." : "남겨진 채팅이 없습니다."}</p>
             ) : chats.map(c => (
               <div key={c.id} className="flex gap-2">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent-50 text-xs font-bold text-accent-700">{c.user[0]}</span>
+                <Avatar src={c.avatar} className="h-7 w-7" />
                 <div className="flex-1">
                   <strong className={c.user === "나" ? "text-accent-700" : ""}>{c.user}</strong>
                   <span className="ml-2 text-xs text-gray-500">{c.time}</span>

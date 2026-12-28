@@ -1,3 +1,4 @@
+import { avatarOf } from "@/lib/avatar";
 import { BRAND_NAME } from "@/lib/brand";
 import { alertsFor } from "@/lib/alerts";
 import { getDb } from "@/lib/db";
@@ -18,7 +19,7 @@ export default async function CreatorLayout({ children }: { children: React.Reac
   const user = await requirePartner();
   const db = getDb();
   return (
-    <AppShell theme={db.settings.tower?.theme} nav={navForRole("creator")} alerts={alertsFor(db, user)} userName={displayName(user)} roleLabel="크레비오 파트너">
+    <AppShell theme={db.settings.tower?.theme} nav={navForRole("creator")} alerts={alertsFor(db, user)} userName={displayName(user)} avatar={avatarOf(user.id)} roleLabel="크레비오 파트너">
       {mailReady() && !user.email_verified_at && <VerifyNotice email={user.email} />}
       {children}
     </AppShell>

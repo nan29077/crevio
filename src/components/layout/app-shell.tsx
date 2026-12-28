@@ -4,8 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Bell, ChevronRight, Heart, House, LogOut, Menu, MessageSquare, Search, X } from "lucide-react";
-import { BuildingTheme, RoomArtwork } from "./building-theme";
+import { BuildingTheme } from "./building-theme";
 import { Brand } from "@/components/brand";
+import { Avatar } from "@/components/avatar";
 import { NavIcon } from "@/components/icons";
 import type { NavItem } from "@/lib/nav";
 import type { Alerts } from "@/lib/alerts";
@@ -39,11 +40,12 @@ function Count({ n }: { n?: number }) {
   return n ? <span className="ws-count"><span className="sr-only">처리할 일 </span>{n > 99 ? "99+" : n}</span> : null;
 }
 
-export function AppShell({ theme, nav, alerts: initial, userName, roleLabel, children }: {
+export function AppShell({ theme, nav, alerts: initial, userName, avatar, roleLabel, children }: {
   theme?: string;
   nav: NavItem[];
   alerts: Alerts;
   userName: string;
+  avatar: string;
   roleLabel: string;
   children: React.ReactNode;
 }) {
@@ -126,7 +128,7 @@ export function AppShell({ theme, nav, alerts: initial, userName, roleLabel, chi
         <Link href="/" onClick={close} aria-label="크레비오 홈"><Brand /></Link>
         {mobile && <button onClick={close} aria-label="메뉴 닫기"><X /></button>}
       </div>
-      {mobile && <div className="ws-person"><b><RoomArtwork room={room} /></b><span>{userName}<small>{roleLabel}</small></span></div>}
+      {mobile && <div className="ws-person"><Avatar src={avatar} /><span>{userName}<small>{roleLabel}</small></span></div>}
       <nav aria-label="계정 메뉴" className="ws-links custom-scrollbar">
         {nav.map((item, index) => (
           <div key={item.href}>
@@ -158,7 +160,7 @@ export function AppShell({ theme, nav, alerts: initial, userName, roleLabel, chi
             <Bell size={20} />{!!alerts.unread && <span className="ws-count">{alerts.unread > 99 ? "99+" : alerts.unread}</span>}
           </button>
           <Link href="/" className="ws-home" aria-label="메인으로" title="메인으로"><House size={20} /></Link>
-          <div className="ws-person"><b><RoomArtwork room={room} /></b><span>{userName}</span></div>
+          <div className="ws-person"><Avatar src={avatar} /><span>{userName}</span></div>
           <button className="ws-open" onClick={openMenu} aria-haspopup="dialog" aria-label="메뉴 열기"><Menu /></button>
         </header>
         <main className="ws-content">

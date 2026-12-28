@@ -39,7 +39,7 @@
 .ws-find kbd { background:white; border:1px solid var(--rule); padding:1px 6px; border-radius:5px; font:inherit; font-size:11px; margin-left:36px; }
 .ws-home { width:36px; height:36px; justify-content:center; color:#625869; border-radius:50%; }
 .ws-person { border-left:1px solid var(--rule); padding-left:20px; }
-.ws-person b { width:38px; height:38px; border-radius:50%; overflow:hidden; box-shadow:0 0 0 2px white, 0 0 0 3px #ffe2ed; }
+.ws-person img { width:38px; height:38px; box-shadow:0 0 0 2px white, 0 0 0 3px #ffe2ed; }
 .ws-person span { max-width:160px; white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
 .workspace :is(a,button,summary):focus-visible { outline:2px solid var(--rose); outline-offset:2px; }
 .ws-person small { display:block; color:var(--muted); font-size:12px; font-weight:500; }

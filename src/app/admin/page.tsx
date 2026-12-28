@@ -1,3 +1,5 @@
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { Users, Video, ShoppingBag, Clapperboard, Megaphone, Wallet, Landmark, FileText, ChevronRight, Film, MessageCircle, Package, UserCheck, CreditCard, type LucideIcon } from "lucide-react";
@@ -140,9 +142,7 @@ export default async function AdminDashboard() {
           <div className="space-y-2.5">
             {recentMembers.map((m) => (
               <div key={m.id} className="flex items-center gap-3">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-accent-600 text-xs font-bold text-white">
-                  {m.name.slice(0, 1)}
-                </div>
+                <Avatar src={avatarOf(m.id)} className="h-8 w-8" />
                 <div className="flex-1 min-w-0">
                   <div className="truncate text-sm font-semibold text-gray-900">{m.name}</div>
                   <div className="text-xs text-gray-500">{m.email}</div>

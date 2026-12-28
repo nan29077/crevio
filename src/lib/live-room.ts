@@ -1,3 +1,4 @@
+import { avatarOf } from "./avatar";
 import { store } from "./db";
 
 // 라이브 채팅과 시청 기록. 몇 초마다 쌓이므로 앱 상태(JSON)와 나눠 별도 표에 저장한다.
@@ -5,6 +6,7 @@ import { store } from "./db";
 export interface LiveMessage {
   id: number;
   name: string;
+  avatar: string;
   text: string;
   at: string;
   /** 요청한 회원이 쓴 글 */
@@ -45,6 +47,7 @@ export function liveMessages(broadcast: { id: string; creator_id: string }, user
   ).all(broadcast.id, after, PAGE).reverse().map((row) => ({
     id: Number(row.id),
     name: String(row.name),
+    avatar: avatarOf(String(row.user_id)),
     text: String(row.text),
     at: new Date(Number(row.created_at)).toISOString(),
     mine: row.user_id === userId,

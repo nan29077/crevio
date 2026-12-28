@@ -1,3 +1,5 @@
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import { requirePartner } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { PageHeader, Card, EmptyState } from "@/components/ui";
@@ -98,7 +100,6 @@ function CreatorCard({
   isMe: boolean;
 }) {
   const creatorDisplay = displayName(creator);
-  const initials = creatorDisplay.slice(0, 2).toUpperCase();
   const joinedDate = new Date(creator.created_at).toLocaleDateString("ko-KR", {
     timeZone: "Asia/Seoul",
     year: "numeric",
@@ -129,12 +130,7 @@ function CreatorCard({
 
       {/* 헤더 */}
       <div className="mb-4 flex items-center gap-3">
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-black text-white"
-          style={{ background: `hsl(${(creatorDisplay.charCodeAt(0) * 47) % 360}, 55%, 50%)` }}
-        >
-          {initials}
-        </div>
+        <Avatar src={avatarOf(creator.id)} className="h-11 w-11" />
         <div className="min-w-0">
           <p className="truncate font-bold text-gray-900">{creatorDisplay}</p>
           <p className="text-xs text-gray-500">{joinedDate} 가입</p>

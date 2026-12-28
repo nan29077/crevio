@@ -1,3 +1,5 @@
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import { requireAdmin } from "@/lib/auth";
 import { ResetLink } from "./_reset-link";
 import { notFound } from "next/navigation";
@@ -92,9 +94,7 @@ export default async function MemberDetailPage(
       {/* 프로필 카드 */}
       <Card>
         <div className="grid grid-cols-[auto_1fr] items-start gap-3 sm:gap-5 md:grid-cols-[auto_1fr_auto]">
-          <div className="flex h-11 w-11 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-accent-600 text-2xl font-extrabold text-white">
-            {member.name.slice(0, 1)}
-          </div>
+          <Avatar src={avatarOf(member.id)} className="h-11 w-11 rounded-2xl sm:h-16 sm:w-16" />
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center gap-3">
               <h2 className="text-xl font-extrabold text-gray-900">{member.name}</h2>
@@ -378,7 +378,7 @@ export default async function MemberDetailPage(
               </h3>
               {db.profiles.filter((p) => p.parent_advertiser_id === member.id).map((a) => (
                 <Link key={a.id} href={`/admin/members/${a.id}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-gray-50">
-                  <div className="h-7 w-7 shrink-0 flex items-center justify-center rounded-full bg-orange-100 text-xs font-bold text-orange-600">{a.name.slice(0,1)}</div>
+                  <Avatar src={avatarOf(a.id)} className="h-7 w-7" />
                   <div className="flex-1 text-sm font-medium text-gray-800">{a.name}</div>
                   <span className="text-xs text-accent-600 hover:underline">상세보기 →</span>
                 </Link>

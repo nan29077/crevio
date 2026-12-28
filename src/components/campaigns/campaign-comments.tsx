@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import type { CampaignComment } from "@/lib/schema";
 import { formatShortDateTime } from "@/lib/date";
 
@@ -70,9 +72,7 @@ export function CampaignComments({ campaignId, initialComments, creator }: Props
             <div className="space-y-2 max-h-48 overflow-y-auto rounded-xl bg-gray-50 p-3">
               {comments.map((cm) => (
                 <div key={cm.id} className="flex gap-2">
-                  <div className={["h-7 w-7 shrink-0 rounded-full flex items-center justify-center text-xs font-bold", roleColor[cm.author_role] ?? "bg-gray-200"].join(" ")}>
-                    {cm.author_name.charAt(0)}
-                  </div>
+                  <Avatar src={avatarOf(cm.author_id)} className="h-7 w-7" />
                   <div className="flex-1">
                     <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
                       <span className="text-xs font-semibold text-gray-800">{cm.author_name}</span>

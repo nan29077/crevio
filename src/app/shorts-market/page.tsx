@@ -1,3 +1,5 @@
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import { Calendar, Clock, Eye, Film, Hash, Play, Search, SearchX, Star, TrendingUp, Users } from "lucide-react";
 import { MarketEmpty, MarketHero, MarketShell } from "@/components/shorts-market/Market";
 import Link from "next/link";
@@ -50,18 +52,6 @@ function rankBadgeStyle(rank: number): string {
   if (rank === 2) return "bg-gray-300 text-black";
   if (rank === 3) return "bg-accent-600 text-white";
   return "bg-gray-100 text-gray-600";
-}
-
-// ── 크리에이터 결정론적 색상 ─────────────────────────────────────────────────
-function creatorGradient(name: string): string {
-  const hash = name.split("").reduce((s, c) => s + c.charCodeAt(0), 0);
-  const palettes = [
-    "from-accent-400/40 to-orange-500/30",
-    "from-blue-400/40 to-purple-500/30",
-    "from-green-400/40 to-teal-500/30",
-    "from-pink-400/40 to-rose-500/30",
-  ];
-  return palettes[hash % palettes.length];
 }
 
 function ShortsCard({ item }: { item: ShortsMarketItem }) {
@@ -167,7 +157,7 @@ export default async function ShortsMarketPage({
 
   // ── 신규 크리에이터 스포트라이트 ─────────────────────────────────────────
   const seenCreators = new Set<string>();
-  const spotlightCreators: { name: string; videoCount: number; views: number }[] = [];
+  const spotlightCreators: { id: string; name: string; videoCount: number; views: number }[] = [];
   [...allItems]
     .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
     .forEach((item) => {
@@ -175,6 +165,7 @@ export default async function ShortsMarketPage({
         seenCreators.add(item.creator_name);
         const count = allItems.filter((i) => i.creator_name === item.creator_name).length;
         spotlightCreators.push({
+          id: item.creator_id,
           name: item.creator_name,
           videoCount: count,
           views: allItems.reduce((sum, i) => i.creator_name === item.creator_name ? sum + i.views : sum, 0),
@@ -292,7 +283,7 @@ export default async function ShortsMarketPage({
                 {spotlightCreators.map(creator => (
                   <Link key={creator.name} href={`/shorts-market?q=${encodeURIComponent(creator.name)}#videos`}
                     className="market-card items-center gap-2 p-4 text-center">
-                    <span className={`grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br ${creatorGradient(creator.name)} text-xl font-extrabold`}>{creator.name[0]}</span>
+                    <Avatar src={avatarOf(creator.id)} className="h-14 w-14" />
                     <span className="text-sm font-bold">{creator.name}</span>
                     <span className="text-xs text-gray-600">영상 {creator.videoCount}개 · 조회 {formatViews(creator.views)}</span>
                   </Link>

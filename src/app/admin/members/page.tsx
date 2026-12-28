@@ -1,3 +1,5 @@
+import { Avatar } from "@/components/avatar";
+import { avatarOf } from "@/lib/avatar";
 import { requireAdmin } from "@/lib/auth";
 import Link from "next/link";
 import { formatDate } from "@/lib/date";
@@ -90,9 +92,7 @@ export default async function AdminMembersPage(
                   <tr key={m.id} className="hover:bg-gray-50/50">
                     <td className="px-4 py-3">
                       <Link href={`/admin/members/${m.id}`} className="group flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-accent-600 text-xs font-bold text-white">
-                          {m.name.slice(0, 1)}
-                        </div>
+                        <Avatar src={avatarOf(m.id)} className="h-8 w-8" />
                         <div>
                           <div className="font-semibold text-gray-900 group-hover:text-accent-600">{m.name}</div>
                           <div className="text-xs text-gray-500 break-all">{m.email}</div>

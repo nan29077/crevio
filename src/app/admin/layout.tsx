@@ -1,3 +1,4 @@
+import { avatarOf } from "@/lib/avatar";
 import { BRAND_NAME } from "@/lib/brand";
 import { alertsFor } from "@/lib/alerts";
 import { getDb } from "@/lib/db";
@@ -16,7 +17,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const user = await requireAdmin();
   const db = getDb();
   return (
-    <AppShell theme={db.settings.tower?.theme} nav={navForRole("admin")} alerts={alertsFor(db, user)} userName={displayName(user)} roleLabel={ROLE_LABELS.admin}>
+    <AppShell theme={db.settings.tower?.theme} nav={navForRole("admin")} alerts={alertsFor(db, user)} userName={displayName(user)} avatar={avatarOf(user.id)} roleLabel={ROLE_LABELS.admin}>
       {children}
     </AppShell>
   );
