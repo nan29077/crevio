@@ -1021,12 +1021,13 @@ test("공개 심사에서 구매자는 PIN으로 충전하고 중복 사용을 �
   denied(await charge({ method: "pin", pin }));
   assert.equal(buyerBalance(), initialBalance + 30000);
 });
-test("파트너 가입비 300만원에 상품권 여러 장을 쓴 뒤 서비스 입금과 상품권 구매·등록·사용까지 진행한다", () => joining(async ({ id, me, bill }) => {
+test("파트너 가입비 100만원에 상품권 여러 장을 쓴 뒤 서비스 입금과 상품권 구매·등록·사용까지 진행한다", () => joining(async ({ id, me, bill }) => {
   reviewMode();
-  tx(d => { d.payments.find(p => p.id === id).amount = 3000000; });
-  const pins = [await pinFor(1000000), await pinFor(1000000), await pinFor(1000000)];
+  assert.equal(load("lib/partner").partnerFee(getDb().settings), 1000000);
+  tx(d => { d.payments.find(p => p.id === id).amount = 1000000; });
+  const pins = [await pinFor(500000), await pinFor(300000), await pinFor(200000)];
   current = me();
-  for (const pin of pins) assert.equal((await member({ method: "check", paymentId: id, pin })).gift.balance, 1000000);
+  for (const [i, pin] of pins.entries()) assert.equal((await member({ method: "check", paymentId: id, pin })).gift.balance, [500000, 300000, 200000][i]);
   denied(await member({ method: "pins", paymentId: id, pins: [pins[0], pins[1], pins[0]] }));
   assert.ok((await member({ method: "pins", paymentId: id, pins })).ok);
   assert.equal(bill().status, "paid");

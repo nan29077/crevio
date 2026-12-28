@@ -1,7 +1,7 @@
 import type { AppSettings } from "./schema";
 
 /** 파트너 멤버십과 추천 수당의 금액. 최고관리자가 정책 설정에서 바꾼다. */
-export const DEFAULT_PARTNER_FEE = 3_000_000;
+export const DEFAULT_PARTNER_FEE = 1_000_000;
 export const DEFAULT_PARTNER_REWARD = 2_000_000;
 
 export const partnerFee = (s: AppSettings) => s.partner_fee ?? DEFAULT_PARTNER_FEE;

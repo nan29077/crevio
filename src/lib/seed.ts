@@ -167,7 +167,7 @@ export function defaultShortsMarketFooter() {
     representative: "정지원",
     address: "경기도 남양주시 화도읍 마석중앙로 95, 402호",
     contact: "",
-    email: "",
+    email: "webmaster@crevio.co.kr",
     copyright: `© ${COMPANY_NAME}. All rights reserved.`,
     social_links: [],
   };
@@ -186,6 +186,7 @@ export function marketFooter(settings?: ShortsMarketFooterSettings): ShortsMarke
       representative: settings.representative || defaults.representative,
       address: settings.address || defaults.address,
     }),
+    email: settings.email || defaults.email,
     copyright: ["© Celebrity. All rights reserved.", `© ${BRAND_EN}. All rights reserved.`].includes(settings.copyright)
       ? defaults.copyright : settings.copyright,
   };
