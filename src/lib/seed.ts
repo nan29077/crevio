@@ -30,7 +30,7 @@ import type {
   ShortsMarketFooterSettings,
 } from "./schema";
 import { genId, genReferralCode } from "./crypto";
-import { BRAND_EN, BRAND_NAME } from "./brand";
+import { BRAND_EN, BRAND_NAME, COMPANY_NAME } from "./brand";
 import { addMarketSamples } from "./market-samples";
 import marketFilms from "../data/market-films.json";
 
@@ -162,13 +162,13 @@ export function defaultCafe24Settings() {
 /** 숏폼마켓 푸터 기본 설정 */
 export function defaultShortsMarketFooter() {
   return {
-    company_name: "(주)제이원컴퍼니",
+    company_name: COMPANY_NAME,
     business_number: "743-81-03985",
     representative: "정지원",
     address: "경기도 남양주시 화도읍 마석중앙로 95, 402호",
     contact: "",
     email: "",
-    copyright: `© ${BRAND_EN}. All rights reserved.`,
+    copyright: `© ${COMPANY_NAME}. All rights reserved.`,
     social_links: [],
   };
 }
@@ -186,7 +186,7 @@ export function marketFooter(settings?: ShortsMarketFooterSettings): ShortsMarke
       representative: settings.representative || defaults.representative,
       address: settings.address || defaults.address,
     }),
-    copyright: settings.copyright === "© Celebrity. All rights reserved."
+    copyright: ["© Celebrity. All rights reserved.", `© ${BRAND_EN}. All rights reserved.`].includes(settings.copyright)
       ? defaults.copyright : settings.copyright,
   };
 }

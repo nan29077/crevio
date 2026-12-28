@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { Fragment, useRef, useState } from "react";
 import { Download } from "lucide-react";
+import { COMPANY_NAME } from "@/lib/brand";
 import { companyRows } from "@/components/company-info";
 import { Dialog } from "@/components/ui/dialog";
 import type { ShortsMarketFooterSettings } from "@/lib/schema";
@@ -32,6 +33,7 @@ function PrivacyInfo() {
     <>
       <section>
         <h2>서비스별 개인정보 이용 안내</h2>
+        <p className="mt-2">크레비오를 운영하는 {COMPANY_NAME}(이하 “회사”)는 서비스 제공을 위해 다음과 같이 개인정보를 이용합니다.</p>
         <dl className={s.privacy}>
           <dt>회원가입과 로그인</dt>
           <dd>이름과 이메일, 비밀번호를 입력해 계정을 만듭니다. 추천인 코드를 입력하면 추천 관계를 확인하는 데 사용합니다.</dd>

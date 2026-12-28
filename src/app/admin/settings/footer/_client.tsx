@@ -79,7 +79,7 @@ export function FooterSettingsClient({ initial }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={labelClass} htmlFor="company_name">회사명</label>
-              <input id="company_name" name="company_name" className={inputClass} defaultValue={initial.company_name} placeholder="(주)크레비오" />
+              <input id="company_name" name="company_name" className={inputClass} defaultValue={initial.company_name} placeholder="(주)제이원컴퍼니" />
             </div>
             <div>
               <label className={labelClass} htmlFor="business_number">사업자번호</label>
@@ -104,7 +104,7 @@ export function FooterSettingsClient({ initial }: Props) {
           </div>
           <div>
             <label className={labelClass} htmlFor="copyright">저작권 문구</label>
-            <input id="copyright" name="copyright" className={inputClass} defaultValue={initial.copyright} placeholder={`© ${new Date().getFullYear()} 크레비오. All rights reserved.`} />
+            <input id="copyright" name="copyright" className={inputClass} defaultValue={initial.copyright} placeholder={`© ${new Date().getFullYear()} (주)제이원컴퍼니. All rights reserved.`} />
           </div>
         </div>
 

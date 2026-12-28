@@ -1,5 +1,5 @@
 import { localSecret } from "../db";
-import { BRAND_NAME } from "../brand";
+import { marketFooter } from "../seed";
 import { createHash, randomBytes } from "crypto";
 import type {
   Database,
@@ -10,6 +10,7 @@ import type {
   ServicePaymentSettings,
   UserVirtualAccount,
 } from "../schema";
+import { COMPANY_NAME } from "../brand";
 import { genId } from "../crypto";
 import { audit, notify } from "../services";
 import { DEFAULT_GIFT_CARD_AMOUNTS, GIFT_CARD_BRANDS, normalizePin } from "./catalog";
@@ -22,13 +23,11 @@ import { DEFAULT_GIFT_CARD_AMOUNTS, GIFT_CARD_BRANDS, normalizePin } from "./cat
 const now = () => new Date().toISOString();
 
 export function defaultServicePaymentSettings(db?: Database): ServicePaymentSettings {
-  const footer = db?.settings.shorts_market_footer;
-  const previousDefault = footer?.company_name === "셀러브리티" && !footer.business_number;
   return {
     bank_transfer_enabled: true,
     gift_card_enabled: true,
     virtual_account_bank: "신한은행",
-    account_holder: previousDefault ? BRAND_NAME : footer?.company_name || BRAND_NAME,
+    account_holder: marketFooter(db?.settings.shorts_market_footer).company_name || COMPANY_NAME,
     deposit_account_no: "",
     deposit_deadline_hours: 72,
     gift_card_brands: GIFT_CARD_BRANDS.map((b) => b.key),

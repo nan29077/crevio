@@ -1,3 +1,5 @@
+import { COMPANY_NAME } from "@/lib/brand";
+
 type Block =
   | { type: "p"; text: string }
   | { type: "ol"; items: string[] }
@@ -16,7 +18,7 @@ export const ARTICLES: Article[] = [
     no: 1,
     title: "목적",
     blocks: [
-      { type: "p", text: "본 약관은 크레비오 서비스(이하 “서비스”라 합니다)의 이용과 관련하여 서비스 운영사(이하 “회사”라 합니다)와 이용자 간의 서비스 이용조건 및 절차, 권리·의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다." },
+      { type: "p", text: `본 약관은 ${COMPANY_NAME}(이하 “회사”라 합니다)가 운영하는 크레비오 서비스(이하 “서비스”라 합니다)의 이용과 관련하여 회사와 이용자 간의 서비스 이용조건 및 절차, 권리·의무 및 책임사항, 기타 필요한 사항을 규정함을 목적으로 합니다.` },
     ],
   },
   {
