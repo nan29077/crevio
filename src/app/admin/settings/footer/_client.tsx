@@ -37,6 +37,7 @@ interface Props {
 export function FooterSettingsClient({ initial }: Props) {
   const [socialLinks, setSocialLinks] = useState<ShortsMarketFooterSocialLink[]>(initial.social_links);
   const [saved, setSaved] = useState(false);
+  const [error, setError] = useState("");
   const [pending, startTransition] = useTransition();
 
   function addLink() {
@@ -58,8 +59,18 @@ export function FooterSettingsClient({ initial }: Props) {
       fd.set(`url_${i}`, link.url);
       fd.set(`label_${i}`, link.label);
     });
+    setError("");
+    if (socialLinks.some((l) => (l.url.trim() || l.label.trim() || l.platform.trim()) && !(l.platform.trim() && /^https?:\/\/\S+$/i.test(l.url.trim())))) {
+      setError("소셜 링크는 플랫폼 이름과 http로 시작하는 주소를 함께 입력해 주세요.");
+      return;
+    }
     startTransition(async () => {
-      await updateShortsMarketFooterAction(fd);
+      try {
+        await updateShortsMarketFooterAction(fd);
+      } catch {
+        setError("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        return;
+      }
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
     });
@@ -70,7 +81,7 @@ export function FooterSettingsClient({ initial }: Props) {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="숏폼 마켓 푸터 설정" description="숏폼 마켓 하단에 표시할 회사 정보와 소셜 링크를 관리합니다." />
+      <PageHeader title="사이트 하단 정보" description="사이트 아래쪽에 표시할 회사 정보와 소셜 링크를 관리합니다." />
 
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* 회사 정보 */}
@@ -181,7 +192,8 @@ export function FooterSettingsClient({ initial }: Props) {
               </>
             ) : "저장"}
           </button>
-          {saved && <span className="text-xs text-green-700">숏폼마켓 푸터에 즉시 반영되었습니다.</span>}
+          {saved && <span className="text-xs text-green-700">사이트 하단에 바로 반영되었습니다.</span>}
+          {error && <span role="alert" className="text-sm text-red-700">{error}</span>}
         </div>
       </form>
 

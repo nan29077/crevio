@@ -108,11 +108,14 @@ export function ShortsCommercePanel({
 
   const sourceVideoTitle = sourceVideoId ? (vpMap.get(sourceVideoId)?.title ?? "") : "";
 
-  const ProductCard = ({ p, matched }: { p: Product; matched?: string[] }) => {
+  // 컴포넌트로 두면 누를 때마다 새로 만들어져 키보드 포커스를 잃으므로 함수로 부른다.
+  const productCard = (p: Product, matched?: string[]) => {
     const on = selected.includes(p.id);
     return (
       <button
+        key={p.id}
         type="button"
+        aria-pressed={on}
         onClick={() => toggle(p.id)}
         className={
           "flex gap-3 rounded-xl border p-3 text-left transition " +
@@ -243,18 +246,14 @@ export function ShortsCommercePanel({
                 <p className="rounded-xl bg-gray-50 px-3 py-4 text-center text-sm text-gray-500">등록된 상품이 없습니다.</p>
               ) : (
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {recommended.map((r) => (
-                    <ProductCard key={r.product.id} p={r.product} matched={r.matched} />
-                  ))}
+                  {recommended.map((r) => productCard(r.product, r.matched))}
                 </div>
               )
             ) : (
               <div className="space-y-2">
                 <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="상품명/키워드 검색" />
                 <div className="grid max-h-80 gap-2 overflow-y-auto sm:grid-cols-2">
-                  {allFiltered.map((p) => (
-                    <ProductCard key={p.id} p={p} />
-                  ))}
+                  {allFiltered.map((p) => productCard(p))}
                 </div>
               </div>
             )}

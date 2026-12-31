@@ -1,7 +1,7 @@
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { Card, PageHeader, Field, Input, Label } from "@/components/ui";
-import { SubmitButton } from "@/components/form";
+import { SaveButton } from "@/components/form";
 import { ROLE_LABELS, type Role } from "@/lib/schema";
 import {
   updateFeesAction,
@@ -82,7 +82,7 @@ export default async function AdminSettingsPage() {
             </label>
           </div>
           <div className="flex items-center gap-3">
-            <SubmitButton>저장</SubmitButton>
+            <SaveButton />
             {s.referral_system_enabled && (
               <div className="flex items-center gap-1.5 text-sm text-green-700">
                 <IconZap size={14} />
@@ -108,7 +108,7 @@ export default async function AdminSettingsPage() {
               <Input type="number" inputMode="numeric" name="min_payout_amount" defaultValue={minPayout(s)} min={1000} required />
             </Field>
           </div>
-          <SubmitButton>저장</SubmitButton>
+          <SaveButton />
         </form>
       </Card>
 
@@ -152,7 +152,7 @@ export default async function AdminSettingsPage() {
               </div>
             );
           })}
-          <SubmitButton>저장</SubmitButton>
+          <SaveButton />
         </form>
       </Card>
 
@@ -179,7 +179,7 @@ export default async function AdminSettingsPage() {
               <Margin charge={t.advertiser_charge ?? 0} payout={t.amount} />
             </div>
           ))}
-          <SubmitButton>저장</SubmitButton>
+          <SaveButton />
         </form>
       </Card>
 
@@ -201,7 +201,7 @@ export default async function AdminSettingsPage() {
               </label>
             </div>
           </div>
-          <SubmitButton>저장</SubmitButton>
+          <SaveButton />
         </form>
       </Card>
 
@@ -234,7 +234,7 @@ export default async function AdminSettingsPage() {
             </Field>
             <Margin charge={s.extra_creation_advertiser_charge} payout={s.extra_creation_creator_payout} />
           </div>
-          <SubmitButton>저장</SubmitButton>
+          <SaveButton />
         </form>
       </Card>
 
@@ -268,7 +268,7 @@ export default async function AdminSettingsPage() {
           <div className="rounded-xl bg-accent-50 border border-accent-500/30 p-3 text-xs text-accent-700">
             💡 영상 길이에 따라 자동으로 해당 구간 가격이 적용됩니다. 셀러 스튜디오 회원에게는 판매가격이 청구되고, 크리에이터에게는 제작 단가가 적립되며 차액은 회사 수익이 됩니다.
           </div>
-          <SubmitButton>저장</SubmitButton>
+          <SaveButton />
         </form>
       </Card>
     </div>

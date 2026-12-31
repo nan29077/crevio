@@ -39,10 +39,11 @@ export function DirectMessageThread({
   const [text, setText] = useState("");
   const [isPending, startTransition] = useTransition();
   const [toast, setToast] = useState<string | null>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // 화면은 그대로 두고 대화 목록만 맨 아래로 내린다.
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages]);
 
   // 대화를 열면 받은 메시지를 읽음으로 바꾼다.
@@ -109,7 +110,7 @@ export function DirectMessageThread({
         </div>
       )}
 
-      <div className="flex flex-col gap-2 max-h-64 overflow-y-auto px-1 py-2 rounded-xl bg-gray-50 border border-gray-100">
+      <div ref={listRef} className="flex flex-col gap-2 max-h-64 overflow-y-auto px-1 py-2 rounded-xl bg-gray-50 border border-gray-100">
         {messages.length === 0 ? (
           <p className="text-center text-xs text-gray-500 py-8">아직 메시지가 없습니다. 첫 메시지를 보내보세요!</p>
         ) : (
@@ -145,7 +146,6 @@ export function DirectMessageThread({
             );
           })
         )}
-        <div ref={bottomRef} />
       </div>
 
       <div className="mt-2 flex gap-2">

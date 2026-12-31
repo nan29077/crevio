@@ -50,7 +50,7 @@ export function ParticipationCommentThread({
   const [isPending, startTransition] = useTransition();
   const [toast, setToast] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(initialComments.length > 0);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -69,7 +69,8 @@ export function ParticipationCommentThread({
   }, [participationId, loaded]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    // 화면은 그대로 두고 댓글 목록만 맨 아래로 내린다.
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [comments]);
 
   async function handleSend() {
@@ -99,7 +100,7 @@ export function ParticipationCommentThread({
         </div>
       )}
 
-      <div className="flex flex-col gap-2 max-h-56 overflow-y-auto rounded-xl bg-gray-50 border border-gray-100 p-3">
+      <div ref={listRef} className="flex flex-col gap-2 max-h-56 overflow-y-auto rounded-xl bg-gray-50 border border-gray-100 p-3">
         {comments.length === 0 ? (
           <p className="text-center text-xs text-gray-500 py-4">
             댓글을 남겨 운영팀과 소통해보세요.
@@ -134,7 +135,6 @@ export function ParticipationCommentThread({
             );
           })
         )}
-        <div ref={bottomRef} />
       </div>
 
       <div className="flex gap-2">

@@ -6,10 +6,11 @@ import { notFound, redirect } from "next/navigation";
 import { Card, PageHeader, StatusBadge, Badge } from "@/components/ui";
 import { SubmitButton } from "@/components/form";
 import { PLATFORM_LABELS } from "@/lib/schema";
-import { CAMPAIGN_TYPE_LABELS } from "@/lib/labels";
+import { CAMPAIGN_TYPE_LABELS, KPI_LABELS } from "@/lib/labels";
+import { isWebUrl } from "@/lib/input";
 import { formatKRW } from "@/lib/money";
 import { canSubmitWork } from "@/lib/participation-rules";
-import { isDistributionUnlocked } from "@/lib/distribution";
+import { campaignPoolVideos, isDistributionUnlocked } from "@/lib/distribution";
 import { formatStamp } from "@/lib/date";
 import { campaignPayouts } from "@/lib/queries";
 import {
@@ -67,6 +68,15 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
   if (!allMyPts.length && !["recruiting", "published", "in_progress", "submitted", "completed"].includes(campaign.status)) notFound();
   const activePts = allMyPts.filter((x) => x.status !== "cancelled");
   const myDeployPt = activePts.find((x) => x.participation_type === "deploy" || x.participation_type == null);
+  // 나에게 분배된 영상. 이 화면에서 바로 배포 링크를 제출할 수 있으므로 영상도 함께 보여 준다.
+  const assigned = myDeployPt && campaignPoolVideos(db, campaign.id).find((v) => v.assigned_participation_id === myDeployPt.id);
+  const assignedSrc = assigned && (assigned.video_url || assigned.file_data);
+  const restrictions = [
+    campaign.brand_no_competitor && "경쟁사 언급 금지",
+    campaign.brand_no_adult && "성인 콘텐츠 금지",
+    campaign.brand_no_violence && "폭력적 콘텐츠 금지",
+    campaign.brand_no_politics && "정치적 콘텐츠 금지",
+  ].filter(Boolean).join(", ");
   const deployOpen = isDistributionUnlocked(db, campaign);
   const myVideoPt = activePts.find((x) => x.participation_type === "video_production");
 
@@ -125,6 +135,10 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
           <div><span className="text-gray-500">배포 건수</span><div className="font-medium">{campaign.distribution_count}건</div></div>
           {campaign.start_date && <div><span className="text-gray-500">시작 희망일</span><div className="font-medium">{campaign.start_date.slice(0, 10)}</div></div>}
           {campaign.end_date && <div><span className="text-gray-500">종료 희망일</span><div className="font-medium">{campaign.end_date.slice(0, 10)}</div></div>}
+          {campaign.reference_links && <div><span className="text-gray-500">참고 링크</span><div className="font-medium break-all">{isWebUrl(campaign.reference_links)
+            ? <a href={campaign.reference_links} target="_blank" rel="noreferrer" className="text-accent-600 underline">{campaign.reference_links}</a> : campaign.reference_links}</div></div>}
+          {campaign.attachment_file_data && <div><span className="text-gray-500">첨부파일</span><div className="font-medium break-all">
+            <a href={campaign.attachment_file_data} download={campaign.attachment_file_name ?? "attachment"} className="text-accent-600 underline">{campaign.attachment_file_name ?? "첨부파일 내려받기"}</a></div></div>}
           {campaign.target_keywords && <div><span className="text-gray-500">타겟 키워드</span><div className="font-medium">{campaign.target_keywords}</div></div>}
         </div>
       </Card>
@@ -161,6 +175,16 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
         </Card>
       )}
 
+      {(campaign.brand_forbidden_words || restrictions) && (
+        <Card>
+          <div className="font-semibold text-gray-900 mb-3">꼭 지켜야 할 제한</div>
+          <div className="space-y-2 text-sm">
+            {campaign.brand_forbidden_words && <div><span className="text-gray-500">금지 단어·내용</span><p className="mt-1 whitespace-pre-wrap text-red-700">{campaign.brand_forbidden_words}</p></div>}
+            {restrictions && <div><span className="text-gray-500">제한 사항</span><div className="font-medium">{restrictions}</div></div>}
+          </div>
+        </Card>
+      )}
+
       {(campaign.utm_link || campaign.promo_code || kpiGoals.length > 0) && (
         <Card>
           <div className="font-semibold text-gray-800 mb-3">성과 추적 요청</div>
@@ -168,7 +192,7 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
             {campaign.utm_link && <div><span className="text-gray-500">UTM 링크</span><div className="font-medium break-all text-accent-600">{campaign.utm_link}</div></div>}
             {campaign.promo_code && <div><span className="text-gray-500">할인코드</span><div className="font-mono font-bold text-lg text-accent-600">{campaign.promo_code}</div></div>}
             {kpiGoals.length > 0 && (
-              <div><span className="text-gray-500">목표 KPI</span><div className="mt-1 flex flex-wrap gap-1">{kpiGoals.map((k) => <Badge key={k} tone="purple">{k}</Badge>)}</div></div>
+              <div><span className="text-gray-500">목표 KPI</span><div className="mt-1 flex flex-wrap gap-1">{kpiGoals.map((k) => <Badge key={k} tone="purple">{KPI_LABELS[k] ?? k}</Badge>)}</div></div>
             )}
           </div>
         </Card>
@@ -259,6 +283,12 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
                   </div>
                 )}
 
+                {assignedSrc && (
+                  <p className="mt-3 text-sm">
+                    <a href={assignedSrc} target="_blank" rel="noreferrer" download={assigned.file_name ?? ""} className="font-semibold text-accent-700 underline">배포할 영상 내려받기</a>
+                    <span className="ml-2 text-xs text-gray-600">나에게만 분배된 영상입니다.</span>
+                  </p>
+                )}
                 {myDeployPt && canSubmitWork(myDeployPt) && (
                   <form action={submitParticipationWorkAction} className="mt-3 space-y-3 border-t border-blue-100 pt-3">
                     <input type="hidden" name="campaign_id" value={campaign.id} />

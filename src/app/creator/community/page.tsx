@@ -216,7 +216,7 @@ export default async function CreatorCommunityPage(
     return new Date(b.creator.created_at).getTime() - new Date(a.creator.created_at).getTime();
   });
 
-  const newCount = filtered.filter((x) => x.isNew).length;
+  const newCount = allCreators.filter((c) => new Date(c.created_at) > threshold).length;
   const total = allCreators.length;
 
   // 플랫폼별 등록 수 집계

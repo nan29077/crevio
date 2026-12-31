@@ -5,7 +5,7 @@ import { requireAdmin } from "@/lib/auth";
 import { siteBanners } from "@/lib/site-content";
 import { getDb } from "@/lib/db";
 import { PageHeader, LinkButton, Card, Field, Input, Select, Textarea } from "@/components/ui";
-import { SubmitButton } from "@/components/form";
+import { SaveButton, SubmitButton } from "@/components/form";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import {
   updateAnnouncementAction,
@@ -70,7 +70,7 @@ export default async function SiteManagementPage() {
               );
             })}
           </div>
-          <SubmitButton>빌딩 설정 저장</SubmitButton>
+          <SaveButton>빌딩 설정 저장</SaveButton>
         </form>
       </Card>
 
@@ -90,7 +90,7 @@ export default async function SiteManagementPage() {
                 rows={2}
               />
             </Field>
-            <SubmitButton size="sm">저장</SubmitButton>
+            <SaveButton size="sm" />
           </form>
           {s.site_announcement && (
             <div className="mt-4 rounded-xl bg-accent-600/10 px-4 py-3 text-sm text-accent-600">
@@ -164,7 +164,7 @@ export default async function SiteManagementPage() {
                 <Input name="cta_label" placeholder="지금 시작하기" />
               </Field>
               <Field label="CTA 링크">
-                <Input name="cta_href" placeholder="/signup" />
+                <Input name="cta_href" placeholder="/signup" pattern="(https?://.+|/([^\/\\].*)?)" title="/signup 같은 앱 안의 주소나 http로 시작하는 주소" />
               </Field>
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -229,7 +229,7 @@ export default async function SiteManagementPage() {
                 </Field>
               </div>
             ))}
-            <SubmitButton size="sm">이용 방법 저장</SubmitButton>
+            <SaveButton size="sm">이용 방법 저장</SaveButton>
           </form>
         </Card>
       </section>
@@ -265,7 +265,7 @@ export default async function SiteManagementPage() {
               <input type="checkbox" name="site_stats_public" defaultChecked={!!s.site_stats_public} className="mt-0.5 h-5 w-5 shrink-0 accent-accent-600" />
               <span>메인에 공개하기<span className="block text-xs text-gray-500">처음 들어 있는 값은 예시입니다. 사실과 다른 실적은 과장 광고가 될 수 있으니 실제 수치로 바꾼 뒤 켜 주세요.</span></span>
             </label>
-            <SubmitButton size="sm">수익 통계 저장</SubmitButton>
+            <SaveButton size="sm">수익 통계 저장</SaveButton>
           </form>
         </Card>
       </section>

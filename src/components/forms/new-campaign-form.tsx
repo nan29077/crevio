@@ -6,7 +6,7 @@ import { createCampaignAction } from "@/lib/actions/campaign-actions";
 import { Card, Field, Input, Textarea, Select, Button } from "@/components/ui";
 import { FieldError, initialActionState, keepInput } from "@/components/form";
 import { PLATFORM_LABELS, type SocialPlatform } from "@/lib/schema";
-import { CAMPAIGN_TYPE_LABELS } from "@/lib/labels";
+import { CAMPAIGN_TYPE_LABELS, KPI_LABELS } from "@/lib/labels";
 import { formatPoint } from "@/lib/money";
 import { FileUpload } from "./file-upload";
 import { CampaignVideoPool, newPoolItem, poolProblem, type PoolItem } from "./campaign-video-pool";
@@ -85,14 +85,7 @@ const MIN_FOLLOWERS_OPTIONS = [
   { value: "1m", label: "100만+" },
 ];
 
-const KPI_OPTIONS = [
-  { value: "views", label: "조회수" },
-  { value: "likes", label: "좋아요" },
-  { value: "comments", label: "댓글" },
-  { value: "shares", label: "공유" },
-  { value: "link_clicks", label: "링크클릭" },
-  { value: "conversions", label: "전환수" },
-];
+const KPI_OPTIONS = Object.entries(KPI_LABELS).map(([value, label]) => ({ value, label }));
 
 const STEP_LABELS = [
   "브랜드 정보",

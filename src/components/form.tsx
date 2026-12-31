@@ -43,6 +43,31 @@ export function SubmitButton({
   );
 }
 
+/** 결과 문구가 따로 없는 설정 폼에 쓴다. 저장이 끝나면 잠시 "저장했습니다"를 보여 준다. */
+export function SaveButton({ children = "저장", size }: { children?: React.ReactNode; size?: "sm" | "md" | "lg" }) {
+  const { pending } = useFormStatus();
+  const sent = React.useRef(false);
+  const [saved, setSaved] = React.useState(false);
+  React.useEffect(() => {
+    if (pending) {
+      sent.current = true;
+      setSaved(false);
+      return;
+    }
+    if (!sent.current) return;
+    sent.current = false;
+    setSaved(true);
+    const timer = setTimeout(() => setSaved(false), 4000);
+    return () => clearTimeout(timer);
+  }, [pending]);
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      <SubmitButton size={size}>{children}</SubmitButton>
+      <span role="status" className="text-sm font-semibold text-green-700">{saved && "저장했습니다."}</span>
+    </div>
+  );
+}
+
 /** 액션 결과 메시지 (성공/실패) */
 export function FormMessage({ state }: { state: ActionState }) {
   if (!state.message) return null;

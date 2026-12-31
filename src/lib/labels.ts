@@ -120,3 +120,13 @@ const PAYOUT_LABELS: Record<string, string> = { pending: "지급대기", availab
 export function payoutLabel(status: string): string {
   return PAYOUT_LABELS[status] ?? statusLabel(status);
 }
+
+/** 캠페인 목표 KPI */
+export const KPI_LABELS: Record<string, string> = {
+  views: "조회수",
+  likes: "좋아요",
+  comments: "댓글",
+  shares: "공유",
+  link_clicks: "링크클릭",
+  conversions: "전환수",
+};

@@ -7,7 +7,7 @@ import { SubmitButton } from "@/components/form";
 import { formatKRW } from "@/lib/money";
 import { payoutLabel, statusLabel, statusTone } from "@/lib/labels";
 import { isPurchase, walletTxLabel } from "@/lib/queries";
-import { displayName } from "@/lib/schema";
+import { displayName, SOCIAL_PLATFORM_LABELS } from "@/lib/schema";
 import { startSubscriptionAction } from "@/lib/actions/video-actions";
 import { partnerReward } from "@/lib/partner";
 import { ReferralCard } from "@/components/referral-card";
@@ -191,14 +191,12 @@ export default async function CreatorDashboard() {
                   youtube: "bg-red-50 text-red-700 border-red-500/20",
                   instagram: "bg-pink-50 text-pink-700 border-pink-500/20",
                   tiktok: "bg-white text-gray-600 border-gray-200",
-                };
-                const platformLabels: Record<string, string> = {
-                  youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok",
+                  facebook: "bg-blue-50 text-blue-700 border-blue-500/20",
                 };
                 return (
                   <div key={s.id} className="flex items-center gap-3">
                     <div className={`shrink-0 rounded-lg border px-2 py-1 text-xs font-bold ${platformColors[s.platform] ?? "bg-white text-gray-600 border-gray-200"}`}>
-                      {platformLabels[s.platform] ?? s.platform}
+                      {SOCIAL_PLATFORM_LABELS[s.platform]}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="truncate text-sm font-semibold text-gray-900">{s.account_name}</div>

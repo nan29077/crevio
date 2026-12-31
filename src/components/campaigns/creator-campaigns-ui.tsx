@@ -12,7 +12,7 @@ import { Heart } from "lucide-react";
 import { Dialog } from "@/components/ui/dialog";
 import type { AdCampaign, CampaignParticipation, CampaignComment, CampaignDirectMessage } from "@/lib/schema";
 import { formatKRW } from "@/lib/money";
-import { CAMPAIGN_TYPE_LABELS } from "@/lib/labels";
+import { CAMPAIGN_TYPE_LABELS, KPI_LABELS } from "@/lib/labels";
 import { PLATFORM_LABELS } from "@/lib/schema";
 import { CampaignComments } from "@/components/campaigns/campaign-comments";
 import { DirectMessageThread } from "@/components/campaigns/direct-message-thread";
@@ -845,7 +845,7 @@ export function CreatorCampaignsUI({
                   <div className="text-xs font-bold text-gray-600">성과 추적 요청</div>
                   <DetailRow label="UTM 링크" value={c.utm_link} />
                   <DetailRow label="할인 코드" value={c.promo_code} />
-                  <DetailRow label="목표 KPI" value={kpiGoals.length > 0 ? kpiGoals.join(", ") : undefined} />
+                  <DetailRow label="목표 KPI" value={kpiGoals.length > 0 ? kpiGoals.map((k) => KPI_LABELS[k] ?? k).join(", ") : undefined} />
                 </div>
               )}
 
@@ -1058,10 +1058,10 @@ export function CreatorCampaignsUI({
                 onClick={() => handleDeploySubmit(c.id)}
                 disabled={isPending || !deployLink.trim()}
                 className={[
-                  "w-full rounded-xl py-2 text-sm font-semibold text-gray-900 disabled:opacity-50",
+                  "min-h-11 w-full rounded-xl py-2 text-sm font-semibold text-white disabled:opacity-50",
                   participation.status === "deploy_rejected"
-                    ? "bg-red-500 hover:bg-red-600"
-                    : "bg-green-600 hover:bg-green-700",
+                    ? "bg-red-600 hover:bg-red-700"
+                    : "bg-green-700 hover:bg-green-800",
                 ].join(" ")}
               >
                 {participation.status === "deploy_rejected" ? "배포 재제출하기" : "배포 승인 요청"}

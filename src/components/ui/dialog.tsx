@@ -15,6 +15,7 @@ type Props = {
 
 export function Dialog({ label, title, onClose, children, className, padded = true }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  const pressed = useRef(false);
   useEffect(() => {
     const dialog = ref.current!;
     dialog.showModal();
@@ -25,8 +26,11 @@ export function Dialog({ label, title, onClose, children, className, padded = tr
     <dialog
       ref={ref}
       aria-label={label}
-      onCancel={onClose}
-      onClick={event => { if (event.target === event.currentTarget) onClose(); }}
+      // 창 안 파일 선택을 취소해도 같은 이벤트가 올라오므로 창 자신의 것만 받는다.
+      onCancel={event => { if (event.target === event.currentTarget) onClose(); }}
+      // 글자를 끌어서 선택하다 창 밖에서 놓았을 때는 닫지 않는다.
+      onPointerDown={event => { pressed.current = event.target === event.currentTarget; }}
+      onClick={event => { if (pressed.current && event.target === event.currentTarget) onClose(); }}
       className={cn(
         "m-auto mb-0 max-h-[94dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-3xl bg-white p-0 text-[var(--ink)] shadow-2xl sm:mb-auto sm:max-w-lg sm:max-h-[90dvh] sm:rounded-3xl backdrop:bg-[#24182680] backdrop:backdrop-blur-sm",
         className,

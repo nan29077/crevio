@@ -126,7 +126,7 @@ export function AdminServicePaymentsClient({
   const notify = (ok: boolean, text: string) => setFlash({ ok, text });
   const run = (fn: () => Promise<{ ok: boolean; message: string }>, after?: () => void) =>
     start(async () => {
-      const r = await fn();
+      const r = await fn().catch(() => ({ ok: false, message: "처리하지 못했습니다. 잠시 후 다시 시도해 주세요." }));
       notify(r.ok, r.message);
       if (r.ok) after?.();
       router.refresh();
@@ -142,6 +142,7 @@ export function AdminServicePaymentsClient({
   }, [orders, statusFilter, q]);
 
   const openAction = (kind: ActionKind, order: AdminOrderRow) => {
+    setFlash(null);
     setAction({ kind, order });
     setAmountInput(kind === "confirm" ? String(order.total_amount) : "");
     setTextInput(kind === "progress" ? order.progress_note ?? "" : "");
@@ -185,6 +186,9 @@ export function AdminServicePaymentsClient({
       })
     );
   };
+
+  // 창이 열려 있으면 페이지 위쪽 안내가 가려지므로 실패 이유를 창 안에도 보여 준다.
+  const modalError = flash && !flash.ok ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{flash.text}</p> : null;
 
   const ACTION_TITLES: Record<ActionKind, string> = { confirm: "입금 확인", cancel: "주문 취소", refund: "환불 처리", quote: "견적 확정", progress: "작업 진행" };
 
@@ -357,10 +361,10 @@ export function AdminServicePaymentsClient({
                         <td data-label="관리" className="px-4 py-2.5 text-right">
                           <div className="flex flex-wrap justify-end gap-1.5">
                           {c.refundable && (
-                            <button type="button" onClick={() => setRefundTarget(c)} className="min-h-10 whitespace-nowrap rounded-full border border-gray-300 px-3 py-1 text-xs text-gray-700 hover:bg-accent-50">구매 환불</button>
+                            <button type="button" onClick={() => { setFlash(null); setRefundTarget(c); }} className="min-h-10 whitespace-nowrap rounded-full border border-gray-300 px-3 py-1 text-xs text-gray-700 hover:bg-accent-50">구매 환불</button>
                           )}
-                          {c.status !== "void" && (
-                            <button type="button" onClick={() => setVoidTarget(c)} className="min-h-10 rounded-full border border-red-500/40 px-3 py-1 text-xs text-red-700 hover:bg-red-50">사용 중지</button>
+                          {c.status === "active" && (
+                            <button type="button" onClick={() => { setFlash(null); setVoidTarget(c); }} className="min-h-10 rounded-full border border-red-500/40 px-3 py-1 text-xs text-red-700 hover:bg-red-50">사용 중지</button>
                           )}
                           </div>
                         </td>
@@ -501,6 +505,7 @@ export function AdminServicePaymentsClient({
             {action.kind === "confirm" && <p className="text-xs text-gray-500">입금액이 결제 금액과 다르면 결제 완료되지 않고 메모로 기록됩니다.</p>}
             {action.kind === "refund" && action.order.method === "bank_transfer" && <p className="text-xs text-accent-700">{action.order.test_deposit ? "테스트 입금 건입니다. 실제로 송금하지 마세요." : "계좌이체 결제는 상태만 환불로 변경됩니다. 실제 금액은 회원 계좌로 별도 송금해 주세요."}</p>}
             {action.kind === "quote" && <p className="text-xs text-gray-500">견적을 확정하면 입금 대기 주문이 생성됩니다.</p>}
+            {modalError}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setAction(null)} className="h-11 rounded-xl border border-gray-200 font-semibold text-gray-600 hover:bg-accent-50">닫기</button>
               <button type="button" onClick={submitAction} disabled={pending} className={cn("h-11 rounded-xl font-bold disabled:opacity-40", action.kind === "refund" || action.kind === "cancel" ? "bg-red-500 text-white hover:bg-red-600" : "bg-accent-600 text-white hover:bg-accent-700")}>
@@ -535,6 +540,7 @@ export function AdminServicePaymentsClient({
             <p className="text-gray-600">
               {refundTarget.brand_label} <span className="font-mono">{refundTarget.pin_masked}</span> {won(refundTarget.balance)} 구매를 환불합니다. 상품권은 바로 쓸 수 없게 되고 되돌릴 수 없습니다.
             </p>
+            {modalError}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setRefundTarget(null)} className="h-11 rounded-xl border border-gray-200 font-semibold text-gray-600">닫기</button>
               <button type="button" onClick={() => { const id = refundTarget.id; run(() => adminRefundGiftCardAction(id), () => setRefundTarget(null)); }} disabled={pending} className="h-11 rounded-xl bg-red-500 font-bold text-white disabled:opacity-40">환불</button>
@@ -550,6 +556,7 @@ export function AdminServicePaymentsClient({
             <p className="text-gray-600">
               {voidTarget.brand_label} <span className="font-mono">{voidTarget.pin_masked}</span> (잔액 {won(voidTarget.balance)})을 사용 중지합니다.
             </p>
+            {modalError}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setVoidTarget(null)} className="h-11 rounded-xl border border-gray-200 font-semibold text-gray-600">닫기</button>
               <button type="button" onClick={() => { const id = voidTarget.id; run(() => adminVoidGiftCardAction(id), () => setVoidTarget(null)); }} disabled={pending} className="h-11 rounded-xl bg-red-500 font-bold text-white disabled:opacity-40">사용 중지</button>

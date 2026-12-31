@@ -7,7 +7,7 @@ import { Card, PageHeader, StatusBadge, Badge, EmptyState } from "@/components/u
 import { SubmitButton } from "@/components/form";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { PLATFORM_LABELS } from "@/lib/schema";
-import { CAMPAIGN_TYPE_LABELS } from "@/lib/labels";
+import { CAMPAIGN_TYPE_LABELS, KPI_LABELS } from "@/lib/labels";
 import { ReasonDialog } from "@/components/reason-dialog";
 import { formatKRW } from "@/lib/money";
 import { nameOf } from "@/lib/queries";
@@ -196,7 +196,7 @@ export default async function ManagedCampaignDetailPage(props: { params: Promise
             {campaign.utm_link && <div><span className="text-gray-500">UTM 링크</span><div className="font-medium break-all text-accent-600">{campaign.utm_link}</div></div>}
             {campaign.promo_code && <div><span className="text-gray-500">할인코드</span><div className="font-mono font-bold text-lg text-accent-600">{campaign.promo_code}</div></div>}
             {kpiGoals.length > 0 && (
-              <div><span className="text-gray-500">목표 KPI</span><div className="mt-1 flex flex-wrap gap-1">{kpiGoals.map((k) => <Badge key={k} tone="purple">{k}</Badge>)}</div></div>
+              <div><span className="text-gray-500">목표 KPI</span><div className="mt-1 flex flex-wrap gap-1">{kpiGoals.map((k) => <Badge key={k} tone="purple">{KPI_LABELS[k] ?? k}</Badge>)}</div></div>
             )}
           </div>
         </Card>
