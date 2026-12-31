@@ -846,6 +846,48 @@ test("a refunded signup fee can be paid again and rewards the referrer again", (
   pay(again[0].id);
   assert.deepEqual(rewards(), ["CANCELLED", "PENDING"]);
 });
+test("refunding a signup fee does not reopen a suspended or withdrawn account", () => {
+  const user = getDb().profiles.find((p) => p.role === "creator");
+  for (const status of ["suspended", "withdrawn"]) {
+    tx((d) => {
+      d.profiles.find((p) => p.id === user.id).status = status;
+      d.payments.push({ id: "qa-fee-" + status, user_id: user.id, payment_type: "signup_fee", amount: 10000, status: "paid", provider: "mock", provider_payment_id: null, metadata_json: {}, created_at: new Date().toISOString(), paid_at: new Date().toISOString() });
+      applyRefund(d, d.payments.at(-1), admin.id, "qa");
+    });
+    assert.equal(getDb().profiles.find((p) => p.id === user.id).status, status);
+    assert.equal(getDb().payments.find((p) => p.id === "qa-fee-" + status).status, "refunded");
+    assert.ok(!getDb().payments.some((p) => p.user_id === user.id && p.payment_type === "signup_fee" && p.status === "pending"));
+  }
+});
+test("a suspended creator cannot be picked for a campaign", () => {
+  const { reviewParticipation } = load("lib/review-participation");
+  const worker = getDb().profiles.find((p) => p.role === "creator" && p.is_partner && p.status === "active");
+  const campaign = { ...structuredClone(getDb().ad_campaigns[0]), id: "qa-pick", campaign_type: "distribute_only", status: "recruiting", distribution_count: 3, participation_limit: null };
+  tx((d) => {
+    d.ad_campaigns.push(campaign);
+    d.campaign_participations.push({ id: "qa-pick-1", campaign_id: campaign.id, creator_id: worker.id, status: "applied", participation_type: "deploy", applied_at: "", updated_at: "" });
+    d.profiles.find((p) => p.id === worker.id).status = "suspended";
+  });
+  denied(reviewParticipation(admin, "qa-pick-1", "applied", "approve", ""));
+  assert.equal(getDb().campaign_participations.find((p) => p.id === "qa-pick-1").status, "applied");
+  tx((d) => { d.profiles.find((p) => p.id === worker.id).status = "active"; });
+  assert.ok(reviewParticipation(admin, "qa-pick-1", "applied", "approve", "").ok);
+});
+test("a delivered file opens only for its buyer, its maker and the admin", () => {
+  const { canOpenUpload } = load("lib/upload-access");
+  const { deliverRequest } = load("lib/custom-requests");
+  const [maker, other] = getDb().profiles.filter((p) => p.role === "creator");
+  const [file, foreign] = ["/uploads/qa-file.mp4", "/uploads/qa-foreign.mp4"];
+  tx((d) => {
+    (d.uploads ??= []).push({ url: file, user_id: maker.id, size: 1, name: "a.mp4", created_at: "" }, { url: foreign, user_id: other.id, size: 1, name: "b.mp4", created_at: "" });
+    d.custom_video_requests.push({ id: "qa-file-req", buyer_id: buyer.id, title: "의뢰", budget: 1000, status: "in_progress", assigned_creator_id: maker.id });
+  });
+  const who = (path) => [admin, maker, buyer, alt, other].map((u) => canOpenUpload(getDb(), u, path));
+  assert.deepEqual(who(file), [true, true, false, false, false]);
+  assert.equal(tx((d) => deliverRequest(d, maker, "qa-file-req", foreign)), "file");
+  assert.equal(tx((d) => deliverRequest(d, maker, "qa-file-req", file)), "ok");
+  assert.deepEqual(who(file), [true, true, true, false, false]);
+});
 test("only an unused purchased gift card is refunded, once", async () => {
   const { purchaseGiftCardAction: buyCard, adminRefundGiftCardAction: refundCard } = load("./actions/service-payment-actions");
   current = getDb().profiles.find((p) => p.id === source(initial).creator_id);
@@ -880,6 +922,8 @@ test("an own-video campaign needs a video, and rejected applicants do not fill i
   denied(await create({ ok: false }, form({ pool_video_count: 1, pool_video_0_url: "javascript:alert(1)" })));
   assert.equal(getDb().ad_campaigns.length, count);
   await redirected(create({ ok: false }, form({ pool_video_count: 1, pool_video_0_url: "https://example.com/v.mp4" })), "/admin/campaigns");
+  // 등록 화면에서 끈 금지 항목은 꺼진 채로 저장된다.
+  assert.deepEqual([getDb().ad_campaigns.at(-1).brand_no_adult, getDb().ad_campaigns.at(-1).brand_no_violence], [false, false]);
   const { id } = getDb().ad_campaigns.at(-1);
   const [one, two, three] = getDb().profiles.filter((p) => p.role === "creator");
   tx((d) => {

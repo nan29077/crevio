@@ -60,12 +60,15 @@ export function applyRefund(db: Database, payment: Payment, adminId: string, rea
       revokeReferral(db, user.id, payment.paid_at ?? payment.created_at);
       break;
     case "signup_fee":
-      user.status = "pending";
-      // 다시 결제하고 가입할 수 있도록 새 결제 건을 만든다.
-      db.payments.push({
-        id: genId(), user_id: user.id, payment_type: "signup_fee", amount: payment.amount, status: "pending",
-        provider: paymentMode(), provider_payment_id: null, metadata_json: {}, created_at: now(), paid_at: null,
-      });
+      // 정지하거나 탈퇴한 회원은 환불해도 그 상태를 유지한다.
+      if (user.status === "active") {
+        user.status = "pending";
+        // 다시 결제하고 가입할 수 있도록 새 결제 건을 만든다.
+        db.payments.push({
+          id: genId(), user_id: user.id, payment_type: "signup_fee", amount: payment.amount, status: "pending",
+          provider: paymentMode(), provider_payment_id: null, metadata_json: {}, created_at: now(), paid_at: null,
+        });
+      }
       revokeReferral(db, user.id, payment.paid_at ?? payment.created_at);
       break;
     case "subscription":

@@ -57,19 +57,19 @@ interface AvailableEntry {
 
 // ─── 상수 ──────────────────────────────────────────────────────────────────
 
-const STEPS = ["참여 신청", "영상 제출", "영상 승인", "배포 완료"] as const;
+const STEPS = ["참여 신청", "선발", "결과물 제출", "승인·정산"] as const;
 
-function participationStep(status: CampaignParticipation["status"]): number {
-  switch (status) {
-    case "applied": return 0;
-    case "accepted": return 0;
-    case "video_submitted": return 1;
-    case "video_approved": return 2;
-    case "video_rejected": return 1;
+function participationStep(p: CampaignParticipation): number {
+  switch (p.status) {
+    case "accepted": return 1;
+    case "video_submitted":
     case "deploy_submitted": return 2;
+    case "video_approved":
     case "deploy_approved":
     case "completed": return 3;
-    case "deploy_rejected": return 2;
+    // 결과물을 낸 적이 없는 반려는 선발 단계에서 끝난 것이다.
+    case "video_rejected":
+    case "deploy_rejected": return canSubmitWork(p) ? 2 : 1;
     default: return 0;
   }
 }
@@ -93,7 +93,7 @@ function statusLabel(status: CampaignParticipation["status"]): string {
 function statusGuidance(p: CampaignParticipation): string {
   switch (p.status) {
     case "applied": return "운영팀 선발 심사 중입니다";
-    case "accepted": return "선발 완료! 아래 버튼으로 작업물을 제출해주세요";
+    case "accepted": return "선발되었습니다! 캠페인 상세 화면에서 작업물을 제출해 주세요";
     case "video_submitted":
     case "deploy_submitted": return "제출 완료. 운영팀 검토 중입니다";
     case "video_approved": return "영상 승인 완료! 제작비 정산을 기다려 주세요";
@@ -559,7 +559,7 @@ export function CreatorCampaignsUI({
 
   function MyParticipationCard({ participation, campaign: c }: { participation: CampaignParticipation; campaign: AdCampaign }) {
     const ptype = participation.participation_type ?? "deploy";
-    const step = participationStep(participation.status);
+    const step = participationStep(participation);
     const isRejected = participation.status === "video_rejected" || participation.status === "deploy_rejected";
 
     const unreadDMs = unreadOf(participation.id);
@@ -638,7 +638,7 @@ export function CreatorCampaignsUI({
     const c = selectedCampaign;
     const participation = selectedParticipation;
     const ptype = selectedEntry.participationType;
-    const step = participation ? participationStep(participation.status) : -1;
+    const step = participation ? participationStep(participation) : -1;
     const isRejected = participation && (
       participation.status === "video_rejected" || participation.status === "deploy_rejected"
     );

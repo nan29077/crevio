@@ -207,11 +207,13 @@ export function cancelCustomRequest(db: Database, actor: Profile, id: string): b
 }
 
 /** 크리에이터 결과물 제출. 선정된 본인이 작업 중일 때만 받는다. */
-export function deliverRequest(db: Database, creator: Profile, requestId: string, videoUrl: string, message?: string): "ok" | "missing" | "forbidden" | "closed" {
+export function deliverRequest(db: Database, creator: Profile, requestId: string, videoUrl: string, message?: string): "ok" | "missing" | "forbidden" | "closed" | "file" {
   const req = db.custom_video_requests.find((r) => r.id === requestId);
   if (!req) return "missing";
   if (req.assigned_creator_id !== creator.id) return "forbidden";
   if (!["in_progress", "revision_requested"].includes(req.status)) return "closed";
+  // 다른 회원이 올린 파일은 결과물로 낼 수 없다.
+  if (videoUrl.startsWith("/uploads/") && db.uploads?.find((u) => u.url === videoUrl)?.user_id !== creator.id) return "file";
   db.custom_video_deliveries.push({
     id: genId(),
     request_id: req.id,

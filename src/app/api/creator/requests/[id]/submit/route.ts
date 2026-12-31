@@ -9,6 +9,7 @@ const ERRORS = {
   missing: ["의뢰를 찾을 수 없습니다.", 404],
   forbidden: ["이 의뢰에 배정된 크리에이터가 아닙니다.", 403],
   closed: ["지금은 결과물을 제출할 수 없는 상태입니다.", 409],
+  file: ["직접 올린 영상 파일만 제출할 수 있습니다. 파일을 다시 올려 주세요.", 400],
 } as const;
 
 export async function POST(req: NextRequest, props: { params: Promise<{ id: string }> }) {

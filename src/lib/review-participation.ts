@@ -31,6 +31,8 @@ export function reviewParticipation(
     if (p.status === "applied") {
       // 단계 1: 크리에이터 선발 승인/반려
       if (decision === "approve") {
+        const creator = db.profiles.find((x) => x.id === p.creator_id);
+        if (creator?.status !== "active" || !creator.is_partner) return { ok: false as const, message: "정지되었거나 파트너가 아닌 크리에이터는 선발할 수 없습니다." };
         // 비용을 받은 건수보다 많이 선발하면 예산을 넘겨 지급하게 된다.
         if (isSlotFull(db, campaign, ptype)) return { ok: false as const, message: "모집 건수를 모두 선발했습니다. 추가로 선발할 수 없습니다." };
         p.status = "accepted";

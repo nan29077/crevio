@@ -13,7 +13,7 @@
 .ws-links { flex:1; overflow:auto; padding:14px; overscroll-behavior:contain; }
 .ws-links p { display:flex; align-items:center; gap:10px; color:#797382; font-size:12px; font-weight:650; margin:21px 14px 6px; }
 .ws-links p::after { content:""; height:1px; background:#f1edf2; flex:1; }
-.ws-links a,.ws-exit button { display:flex; align-items:center; gap:12px; color:#5a5564; padding:11px 14px; border-radius:12px; font-weight:560; font-size:15px; line-height:1.45; transition:background .15s,color .15s; }
+.ws-links a,.ws-exit button { display:flex; word-break:keep-all; align-items:center; gap:12px; color:#5a5564; padding:11px 14px; border-radius:12px; font-weight:560; font-size:15px; line-height:1.45; transition:background .15s,color .15s; }
 .ws-links svg,.ws-exit svg { color:#807c88; stroke-width:1.75; }
 .ws-links a:hover,.ws-exit button:hover,.ws-home:hover { background:#faf7fa; color:var(--ink); }
 .ws-links a[aria-current],.ws-dialog a:focus { background:linear-gradient(100deg,#ffe8ee,#fff5f8); color:var(--rose); font-weight:740; }
