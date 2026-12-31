@@ -113,7 +113,7 @@ export default async function CreatorVideosPage() {
                 {/* 저작권 */}
                 <div className="flex items-center gap-1 text-xs">
                   <IconCheckCircle size={12} className={v.copyright_confirmed ? "text-green-500" : "text-red-700"} />
-                  <span className={v.copyright_confirmed ? "text-green-700" : "text-red-500"}>
+                  <span className={v.copyright_confirmed ? "text-green-700" : "text-red-600"}>
                     저작권 {v.copyright_confirmed ? "확인됨" : "미확인"}
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export default async function CreatorVideosPage() {
                       <form action={toggleStudioAction}>
                         <input type="hidden" name="video_id" value={v.id} />
                         <input type="hidden" name="enable" value="0" />
-                        <SubmitButton variant="ghost" size="sm" className="text-xs text-red-500 hover:text-red-700">
+                        <SubmitButton variant="ghost" size="sm" className="text-xs text-red-600 hover:text-red-700">
                           신청 취소
                         </SubmitButton>
                       </form>

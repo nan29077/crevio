@@ -94,5 +94,5 @@ export function FieldError({
 }) {
   const err = state.fieldErrors?.[name];
   if (!err) return null;
-  return <p className="mt-1 text-xs text-red-500">{err}</p>;
+  return <p className="mt-1 text-xs text-red-600">{err}</p>;
 }

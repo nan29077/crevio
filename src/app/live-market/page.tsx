@@ -18,7 +18,7 @@ function StatusBadge({ broadcast }: { broadcast: LiveBroadcast }) {
   const { status } = broadcast;
   if (status === "live") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">
+      <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
         <span className="inline-block h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
         {broadcast.replay_url && !broadcast.youtube_url ? "녹화 테스트 LIVE" : "LIVE"}
       </span>

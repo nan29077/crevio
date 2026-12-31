@@ -168,7 +168,7 @@ export function AdminProductForm({
         <label className="mt-4 grid grid-cols-[auto_1fr] items-center gap-2 text-sm text-gray-700">
           <input type="checkbox" name="sync_cafe24" defaultChecked={!product || product.cafe24_mode === "real"} className="h-5 w-5 shrink-0 rounded border-gray-300" />
           {product ? "저장하면서 카페24에도 반영" : "등록과 동시에 카페24에 연동"}
-          <span className={cafe24Configured ? "col-start-2 text-green-600" : "col-start-2 text-gray-500"}>
+          <span className={cafe24Configured ? "col-start-2 text-green-700" : "col-start-2 text-gray-500"}>
             ({cafe24Configured ? "실제 연동 활성화됨" : "미리보기 모드 — 키 미설정"})
           </span>
         </label>

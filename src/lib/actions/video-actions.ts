@@ -21,7 +21,7 @@ const EDITABLE = ["pending_review", "available", "rejected"];
 // === CREATOR: 판매용 영상 등록·수정 (5.2) ===================================
 const videoSchema = z.object({
   title: z.string().trim().min(1, "제목을 입력하세요.").max(100, "제목은 100자 이하로 입력하세요."),
-  description: z.string().default(""),
+  description: z.string().max(5000, "설명은 5,000자 이하로 입력하세요.").default(""),
   platform: z.enum(["youtube", "instagram", "tiktok"]),
   category_id: z.string().optional(),
   tags: z.string().optional(),

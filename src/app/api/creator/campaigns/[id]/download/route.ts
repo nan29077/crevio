@@ -13,7 +13,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
   if (!auth.ok) return auth.res;
   const creator_id = auth.user.id;
 
-  const body = await req.json().catch(() => ({}));
+  const body = (await req.json().catch(() => null)) ?? {};
   const { participation_id } = body as { participation_id?: string };
 
   const result = tx<{ status: number; body: unknown }>((db) => {

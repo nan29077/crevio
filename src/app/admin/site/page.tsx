@@ -237,7 +237,7 @@ export default async function SiteManagementPage() {
       {/* ── 수익 현황 ── */}
       <section>
         <h2 className="mb-4 flex items-center gap-2 text-base font-bold text-gray-900">
-          <IconBarChart size={16} className="text-green-600" />
+          <IconBarChart size={16} className="text-green-700" />
           수익 현황 통계 편집
         </h2>
         <Card>

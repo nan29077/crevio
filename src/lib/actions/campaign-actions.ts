@@ -25,7 +25,7 @@ const now = () => new Date().toISOString();
 
 // === ADMIN: 광고 등록 + 포인트 차감 (5.5) ======================
 const campaignSchema = z.object({
-  title: z.string().min(1, "캠페인 제목을 입력하세요."),
+  title: z.string().trim().min(1, "캠페인 제목을 입력하세요.").max(100, "캠페인 제목은 100자 이하로 입력하세요."),
   description: z.string().default(""),
   campaign_type: z.enum([
     "create_and_distribute",
@@ -152,6 +152,9 @@ export async function createCampaignAction(
   const d = parsed.data;
   const ctype = d.campaign_type as CampaignType;
   const today = formatDate(Date.now());
+  // "www.brand.com"처럼 적어도 받는다. 그대로 두면 앱 안의 주소로 열린다.
+  const website = d.website_url?.trim() ? (/^https?:\/\//i.test(d.website_url.trim()) ? d.website_url.trim() : `https://${d.website_url.trim()}`) : null;
+  if (website && !isWebUrl(website)) return { ok: false, message: "브랜드 웹사이트 주소를 확인해 주세요." };
   if (d.start_date && d.start_date < today) return { ok: false, message: "시작 희망일은 오늘 이후로 선택하세요." };
   if (d.end_date && d.end_date < (d.start_date || today)) return { ok: false, message: "종료 희망일은 시작 희망일 이후로 선택하세요." };
   // 건수가 0이면 비용 0원으로 등록되고 아무도 참여할 수 없다.
@@ -251,7 +254,7 @@ export async function createCampaignAction(
       platform_distributions: d.distribution_count > 0 && Object.keys(platformDistributions).length > 0 ? platformDistributions : undefined,
       brand_name: d.brand_name ?? null,
       industry: d.industry ?? null,
-      website_url: d.website_url ?? null,
+      website_url: website,
       creator_min_followers: d.creator_min_followers ?? null,
       creator_gender: d.creator_gender ?? null,
       creator_age_group: d.creator_age_group ?? null,

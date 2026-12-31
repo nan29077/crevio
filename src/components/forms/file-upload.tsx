@@ -83,7 +83,7 @@ export function FileUpload({
             <button
               type="button"
               onClick={handleClear}
-              className="text-gray-500 hover:text-red-500"
+              className="text-gray-500 hover:text-red-600"
               aria-label="파일 제거"
             >
               <IconX size={14} />

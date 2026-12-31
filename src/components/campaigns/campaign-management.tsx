@@ -292,7 +292,7 @@ function ParticipantRow({
           >
             <IconMessageSquare size={12} /> DM
             {unread > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white">
+              <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-600 text-[9px] font-bold text-white">
                 {unread}
               </span>
             )}
@@ -339,7 +339,7 @@ function ParticipantRow({
           {/* 배포 링크 */}
           {p.deploy_link && (
             <div className="flex items-center gap-2">
-              <IconLink size={13} className="shrink-0 text-green-600" />
+              <IconLink size={13} className="shrink-0 text-green-700" />
               <span className="text-xs text-gray-600 shrink-0">배포 링크:</span>
               <a
                 href={p.deploy_link}
@@ -385,7 +385,7 @@ function ParticipantRow({
       )}
 
       {p.status === "completed" && (
-        <p className="mt-1.5 text-xs font-semibold text-green-600">✓ 완료 — 크리에이터 수익 지급됨</p>
+        <p className="mt-1.5 text-xs font-semibold text-green-700">✓ 완료 — 크리에이터 수익 지급됨</p>
       )}
 
       {/* 반려 모달 */}
@@ -407,7 +407,7 @@ function ParticipantRow({
             <button
               onClick={() => { review("reject", rejectReason); dismissReview(); }}
               disabled={isPending || !rejectReason.trim()}
-              className="min-h-11 flex-1 rounded-full bg-red-500 py-2 text-sm font-semibold text-white hover:bg-red-600 disabled:opacity-50"
+              className="min-h-11 flex-1 rounded-full bg-red-600 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
             >반려하기</button>
           </div>
         </Dialog>

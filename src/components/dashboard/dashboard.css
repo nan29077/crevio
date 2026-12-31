@@ -9,7 +9,7 @@
 .dash-eyebrow::before { content:""; width:26px; height:2px; background:var(--rose); }
 .dash-copy h1 { margin:10px 0 7px; font-weight:840; letter-spacing:-.048em; font-size:clamp(26px,2.4vw,38px); line-height:1.25; }
 .dash-copy p { color:#635763; line-height:1.55; font-size:16px; font-weight:510; word-break:keep-all; }
-.dash-copy p strong { color:#d9275e; font-weight:760; }
+.dash-copy p strong { color:#cc1f50; font-weight:760; }
 .dash-actions { display:flex; gap:9px; margin-top:23px; flex-wrap:wrap; }
 .dash-actions a { display:inline-flex; align-items:center; gap:7px; padding:0 19px; min-height:46px; border-radius:99px; font-size:15px; font-weight:700; transition:transform .2s; }
 .dash-actions a:last-child { background:#fffffff5; border:1px solid #e2d9dd; }
@@ -40,7 +40,7 @@
 .dash-plot:has(input:focus-visible) { outline:2px solid var(--rose); outline-offset:5px; }
 .dash-plot i { position:absolute; transform:translate(-50%,-50%); background:#ec3466; border:2px solid white; box-shadow:0 0 0 5px #ff4c7a20; width:12px; height:12px; border-radius:50%; }
 .dash-plot output { position:absolute; transform:translateX(-50%); font-size:12px; background:#342838; color:white; padding:6px 10px; border-radius:9px; white-space:nowrap; }
-.dash-dates { display:flex; justify-content:space-between; color:#837c8a; font-size:12px; margin-top:10px; }
+.dash-dates { display:flex; justify-content:space-between; color:#736b7a; font-size:12px; margin-top:10px; }
 .dash-split { display:flex; align-items:center; min-height:192px; justify-content:space-around; gap:clamp(16px,2.3vw,34px); margin-top:10px; }
 .dash-ring { width:45%; max-width:168px; border-radius:50%; display:grid; place-items:center; aspect-ratio:1; }
 .dash-ring div { background:white; border-radius:50%; width:78%; aspect-ratio:1; display:grid; place-content:center; text-align:center; font-size:13px; color:var(--muted); }
@@ -116,7 +116,7 @@
 .ops-queue a { display:flex; gap:9px; align-items:center; font-size:14px; font-weight:600; min-height:41px; border-radius:10px; }
 .ops-queue a:hover { background:#fffbfc; }
 .ops-queue a>svg { color:#b7afbd; }
-.ops-queue small { margin-left:auto; font-size:12px; color:#7b7483; }
+.ops-queue small { margin-left:auto; font-size:12px; color:#736b7a; }
 .ops-queue i { display:grid; place-items:center; width:29px; height:29px; border-radius:10px; background:#ffedf4; color:#e6366b; }
 .ops-queue a:nth-of-type(2) i { background:#f3eeff; color:#8b5ed6; }
 .ops-queue a:nth-of-type(3) i { background:#fff3de; color:#ca7411; }

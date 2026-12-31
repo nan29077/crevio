@@ -113,7 +113,7 @@ export default async function AdminVideosPage() {
                     {/* 저작권 */}
                     <div className="flex items-center gap-1.5 text-xs">
                       <IconCheckCircle size={13} className={v.copyright_confirmed ? "text-green-500" : "text-red-700"} />
-                      <span className={v.copyright_confirmed ? "text-green-700" : "text-red-500"}>
+                      <span className={v.copyright_confirmed ? "text-green-700" : "text-red-600"}>
                         저작권 {v.copyright_confirmed ? "확인됨" : "미확인"}
                       </span>
                     </div>

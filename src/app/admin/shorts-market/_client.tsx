@@ -53,7 +53,7 @@ function RejectSubmitBtn({ stop }: { stop: boolean }) {
     <button
       type="submit"
       disabled={pending}
-      className="min-h-11 flex-1 rounded-full bg-red-500 py-2.5 text-sm font-semibold text-white disabled:opacity-60 hover:bg-red-600"
+      className="min-h-11 flex-1 rounded-full bg-red-600 py-2.5 text-sm font-semibold text-white disabled:opacity-60 hover:bg-red-700"
     >
       {pending ? "처리 중..." : stop ? "판매 중지하기" : "거절하기"}
     </button>

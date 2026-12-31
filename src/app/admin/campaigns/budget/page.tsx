@@ -66,7 +66,7 @@ export default async function CampaignBudgetPage(
             {txs.map((t) => (
               <tr key={t.id}>
                 <Td><Badge tone={t.amount >= 0 ? "green" : "yellow"}>{POINT_TX_TYPE_LABELS[t.type]}</Badge></Td>
-                <Td className={t.amount >= 0 ? "text-green-600" : "text-red-500"}>
+                <Td className={t.amount >= 0 ? "text-green-700" : "text-red-600"}>
                   {t.amount >= 0 ? "+" : ""}{formatPoint(t.amount)}
                 </Td>
                 <Td>{formatPoint(t.balance_after)}</Td>

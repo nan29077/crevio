@@ -148,7 +148,7 @@ export default async function ManagedCampaignDetailPage(props: { params: Promise
             <div className="text-xs text-gray-500">신청자</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-green-600">{acceptedPtsCount}</div>
+            <div className="text-2xl font-bold text-green-700">{acceptedPtsCount}</div>
             <div className="text-xs text-gray-500">승인 인원</div>
           </div>
           <div className="text-center">
@@ -164,7 +164,7 @@ export default async function ManagedCampaignDetailPage(props: { params: Promise
           {campaign.brand_name && <div><span className="text-gray-500">브랜드명</span><div className="font-medium">{campaign.brand_name}</div></div>}
           {campaign.industry && <div><span className="text-gray-500">업종</span><div className="font-medium">{campaign.industry}</div></div>}
           <div><span className="text-gray-500">캠페인 유형</span><div className="font-medium">{CAMPAIGN_TYPE_LABELS[campaign.campaign_type]}</div></div>
-          <div><span className="text-gray-500">플랫폼</span><div className="font-medium">{campaign.platforms.map((pl) => PLATFORM_LABELS[pl]).join(", ")}</div></div>
+          <div><span className="text-gray-500">플랫폼</span><div className="font-medium">{campaign.platforms.map((pl) => PLATFORM_LABELS[pl]).join(", ") || "없음"}</div></div>
           <div><span className="text-gray-500">배포 건수</span><div className="font-medium">{campaign.distribution_count}건</div></div>
           <div><span className="text-gray-500">집행 금액</span><div className="font-bold text-accent-600">{formatKRW(campaign.total_cost)}</div></div>
           {campaign.start_date && <div><span className="text-gray-500">시작 희망일</span><div className="font-medium">{campaign.start_date.slice(0, 10)}</div></div>}

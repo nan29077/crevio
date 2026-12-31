@@ -508,7 +508,7 @@ export function AdminServicePaymentsClient({
             {modalError}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setAction(null)} className="h-11 rounded-xl border border-gray-200 font-semibold text-gray-600 hover:bg-accent-50">닫기</button>
-              <button type="button" onClick={submitAction} disabled={pending} className={cn("h-11 rounded-xl font-bold disabled:opacity-40", action.kind === "refund" || action.kind === "cancel" ? "bg-red-500 text-white hover:bg-red-600" : "bg-accent-600 text-white hover:bg-accent-700")}>
+              <button type="button" onClick={submitAction} disabled={pending} className={cn("h-11 rounded-xl font-bold disabled:opacity-40", action.kind === "refund" || action.kind === "cancel" ? "bg-red-600 text-white hover:bg-red-700" : "bg-accent-600 text-white hover:bg-accent-700")}>
                 {pending ? "처리 중..." : action.kind === "progress" ? "변경 저장" : ACTION_TITLES[action.kind]}
               </button>
             </div>
@@ -543,7 +543,7 @@ export function AdminServicePaymentsClient({
             {modalError}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setRefundTarget(null)} className="h-11 rounded-xl border border-gray-200 font-semibold text-gray-600">닫기</button>
-              <button type="button" onClick={() => { const id = refundTarget.id; run(() => adminRefundGiftCardAction(id), () => setRefundTarget(null)); }} disabled={pending} className="h-11 rounded-xl bg-red-500 font-bold text-white disabled:opacity-40">환불</button>
+              <button type="button" onClick={() => { const id = refundTarget.id; run(() => adminRefundGiftCardAction(id), () => setRefundTarget(null)); }} disabled={pending} className="h-11 rounded-xl bg-red-600 font-bold text-white disabled:opacity-40">환불</button>
             </div>
           </div>
         )}
@@ -559,7 +559,7 @@ export function AdminServicePaymentsClient({
             {modalError}
             <div className="grid grid-cols-2 gap-2">
               <button type="button" onClick={() => setVoidTarget(null)} className="h-11 rounded-xl border border-gray-200 font-semibold text-gray-600">닫기</button>
-              <button type="button" onClick={() => { const id = voidTarget.id; run(() => adminVoidGiftCardAction(id), () => setVoidTarget(null)); }} disabled={pending} className="h-11 rounded-xl bg-red-500 font-bold text-white disabled:opacity-40">사용 중지</button>
+              <button type="button" onClick={() => { const id = voidTarget.id; run(() => adminVoidGiftCardAction(id), () => setVoidTarget(null)); }} disabled={pending} className="h-11 rounded-xl bg-red-600 font-bold text-white disabled:opacity-40">사용 중지</button>
             </div>
           </div>
         )}

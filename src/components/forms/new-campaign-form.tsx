@@ -522,7 +522,7 @@ export function NewCampaignForm({
               {/* 유형 카드 */}
               <div>
                 <label className="mb-2.5 block text-sm font-semibold text-gray-700">
-                  캠페인 유형 <span className="text-red-500">*</span>
+                  캠페인 유형 <span className="text-red-600">*</span>
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {CAMPAIGN_TYPE_CARDS.map((card) => {
@@ -579,7 +579,7 @@ export function NewCampaignForm({
                 {needsDeployment && (
                   <div className="flex items-center justify-between">
                     <label className="text-sm font-medium text-gray-700">
-                      배포 건수 <span className="text-red-500">*</span>
+                      배포 건수 <span className="text-red-600">*</span>
                     </label>
                     <div className="flex items-center gap-2">
                       <input
@@ -606,7 +606,7 @@ export function NewCampaignForm({
                   <>
                     <div className="flex items-center justify-between">
                       <label className="text-sm font-medium text-gray-700">
-                        영상제작 건수 <span className="text-red-500">*</span>
+                        영상제작 건수 <span className="text-red-600">*</span>
                       </label>
                       <div className="flex items-center gap-2">
                         <input
@@ -628,7 +628,7 @@ export function NewCampaignForm({
                     {durationTierOptions.length > 0 && (
                       <div>
                         <label className="mb-2 block text-sm font-medium text-gray-700">
-                          영상 길이 <span className="text-red-500">*</span>
+                          영상 길이 <span className="text-red-600">*</span>
                         </label>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                           {durationTierOptions.map((t) => {
@@ -657,7 +657,7 @@ export function NewCampaignForm({
                 )}
                 <div>
                   <label className="mb-2 block text-sm font-medium text-gray-700">
-                    플랫폼 선택 <span className="text-red-500">*</span>
+                    플랫폼 선택 <span className="text-red-600">*</span>
                   </label>
                   <div className="space-y-2">
                     {ALL_CAMPAIGN_PLATFORMS.map((p) => {
@@ -699,7 +699,7 @@ export function NewCampaignForm({
                     })}
                   </div>
                   {platforms.length > 0 && needsDeployment && (
-                    <div className={`mt-2 flex items-center gap-1.5 text-sm ${distValid ? "text-green-600" : "text-red-500"}`}>
+                    <div className={`mt-2 flex items-center gap-1.5 text-sm ${distValid ? "text-green-700" : "text-red-600"}`}>
                       {distValid ? (
                         <><Check size={14} strokeWidth={2.5} /><span>합계 {distSum}건 · 맞습니다</span></>
                       ) : (
@@ -1037,7 +1037,7 @@ export function NewCampaignForm({
                   캠페인 등록하기
                 </Button>
                 {state?.message && (
-                  <p className={["mt-2 text-center text-sm sm:col-span-2", state.ok ? "text-green-600" : "text-red-500"].join(" ")}>
+                  <p className={["mt-2 text-center text-sm sm:col-span-2", state.ok ? "text-green-700" : "text-red-600"].join(" ")}>
                     {state.message}
                   </p>
                 )}

@@ -216,7 +216,7 @@ export function refundOrder(
     const card = db.gift_cards.find((g) => g.id === u.gift_card_id);
     if (!card) continue;
     card.balance += u.amount;
-    if (card.status === "used") card.status = "active";
+    if (card.status === "used") card.status = card.expires_at && Date.parse(card.expires_at) <= Date.now() ? "expired" : "active";
     card.updated_at = now();
     addGiftCardTx(db, { gift_card_id: card.id, user_id: order.user_id, type: "refund", amount: u.amount, balance_after: card.balance, order_id: order.id, provider_tx_id: u.provider_tx_id });
   }

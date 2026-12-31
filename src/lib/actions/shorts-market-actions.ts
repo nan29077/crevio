@@ -24,8 +24,8 @@ const now = () => new Date().toISOString();
 
 // 크리에이터 숏츠 등록 신청
 const submitSchema = z.object({
-  title: z.string().min(2, "제목은 2자 이상이어야 합니다.").max(100),
-  description: z.string().min(5, "한 줄 설명은 5자 이상 입력하세요.").max(200),
+  title: z.string().trim().min(2, "제목은 2자 이상이어야 합니다.").max(100),
+  description: z.string().trim().min(5, "한 줄 설명은 5자 이상 입력하세요.").max(200),
   detail_description: z.string().max(2000).optional(),
   youtube_url: z.string(),
   category: z.enum([

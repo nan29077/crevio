@@ -48,7 +48,7 @@ export function PayoutForm({ available, minimum }: { available: number; minimum:
       {/* 주민등록번호 섹션 */}
       <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-4">
         <div className="mb-3 flex items-start gap-3">
-          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-400 text-xs font-bold text-white">!</div>
+          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-700 text-xs font-bold text-white">!</div>
           <div>
             <div className="text-sm font-bold text-orange-800">원천징수(3.3%) 안내</div>
             <div className="mt-1 text-xs leading-relaxed text-orange-700">

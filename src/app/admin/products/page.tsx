@@ -97,7 +97,7 @@ export default async function AdminProductsPage() {
                   <div className="mt-0.5 text-[10px] text-gray-500">No.{p.cafe24_product_no}</div>
                 )}
                 {p.cafe24_sync_error && (
-                  <div className="mt-0.5 max-w-[160px] truncate text-[10px] text-red-500" title={p.cafe24_sync_error}>
+                  <div className="mt-0.5 max-w-[160px] truncate text-[10px] text-red-600" title={p.cafe24_sync_error}>
                     {p.cafe24_sync_error}
                   </div>
                 )}

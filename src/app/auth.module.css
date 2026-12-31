@@ -28,7 +28,7 @@
 .demo button { flex-direction: column; justify-content: center; gap: 6px; padding: 10px 2px; font-size: 13px; }
 .demo button svg { color: #ec3766; }
 .demo [role=alert] { margin-bottom: 8px; color: #b51c43; font-size: 13px; }
-.demo button:hover, .tabs button:is(:hover,[aria-pressed=true]) { border-color: #ef3865; color: #d82356; background: #fff2f5; }
+.demo button:hover, .tabs button:is(:hover,[aria-pressed=true]) { border-color: #ef3865; color: #cc1f50; background: #fff2f5; }
 .tabs { display: grid; grid-template-columns: repeat(2,1fr); gap: 6px; margin: 7px 0; }
 .tabs button { justify-content: center; padding: 10px 0; min-height: 44px; border-radius: 99px; }
 .form fieldset p { color: #776875; font-size: 13px; }

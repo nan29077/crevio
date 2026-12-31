@@ -100,7 +100,7 @@ export default async function AdminOrdersPage(props: { searchParams: Promise<{ s
                   <form action={setOrderStatusAction} className="flex items-center gap-1">
                     <input type="hidden" name="order_id" value={o.id} />
                     <input type="hidden" name="status" value="delivered" />
-                    {o.status === "shipped" ? <SubmitButton size="sm" variant="outline">배송완료 처리</SubmitButton> : <span className="text-xs text-green-600">완료</span>}
+                    {o.status === "shipped" ? <SubmitButton size="sm" variant="outline">배송완료 처리</SubmitButton> : <span className="text-xs text-green-700">완료</span>}
                   </form>
                 ) : o.status === "cancelled" ? (
                   <span className="text-xs text-gray-500">취소됨</span>

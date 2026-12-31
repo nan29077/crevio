@@ -97,7 +97,7 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
       {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error.slice(0, 100)}</p>}
       <PageHeader
         title={campaign.title}
-        description={`${CAMPAIGN_TYPE_LABELS[campaign.campaign_type]} · ${campaign.platforms.map((pl) => PLATFORM_LABELS[pl]).join(", ")}`}
+        description={[CAMPAIGN_TYPE_LABELS[campaign.campaign_type], campaign.platforms.map((pl) => PLATFORM_LABELS[pl]).join(", ")].filter(Boolean).join(" · ")}
         action={(wished || recruiting) && (
           <form action={toggleWish}>
             <input type="hidden" name="campaign_id" value={campaign.id} />
@@ -131,7 +131,7 @@ export default async function CreatorCampaignDetailPage(props: { params: Promise
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
           <div><span className="text-gray-500">캠페인 유형</span><div className="font-medium">{CAMPAIGN_TYPE_LABELS[campaign.campaign_type]}</div></div>
-          <div><span className="text-gray-500">플랫폼</span><div className="font-medium">{campaign.platforms.map((pl) => PLATFORM_LABELS[pl]).join(", ")}</div></div>
+          <div><span className="text-gray-500">플랫폼</span><div className="font-medium">{campaign.platforms.map((pl) => PLATFORM_LABELS[pl]).join(", ") || "없음"}</div></div>
           <div><span className="text-gray-500">배포 건수</span><div className="font-medium">{campaign.distribution_count}건</div></div>
           {campaign.start_date && <div><span className="text-gray-500">시작 희망일</span><div className="font-medium">{campaign.start_date.slice(0, 10)}</div></div>}
           {campaign.end_date && <div><span className="text-gray-500">종료 희망일</span><div className="font-medium">{campaign.end_date.slice(0, 10)}</div></div>}

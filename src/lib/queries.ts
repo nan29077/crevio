@@ -31,7 +31,7 @@ export function adminStats() {
   const sum = (rows: { amount: number }[]) => rows.reduce((s, t) => s + t.amount, 0);
   // 충전을 환불하면 adjustment로 빠진다.
   const totalPointCharged = sum(db.point_transactions.filter((t) => t.type === "charge" || t.type === "adjustment"));
-  const totalAdSpend = -sum(adSpend(db));
+  const totalAdSpend = 0 - sum(adSpend(db));
   // 취소된 수당, 출금, 영상 구매는 번 돈이 아니다. 판매가 환불된 금액은 뺀다.
   const creatorEarnings = sum(db.wallet_transactions.filter((t) => t.status !== "cancelled" && t.type !== "payout" && !isPurchase(t)));
   // 출금할 수 있는 수익과 신청을 받아 아직 보내지 않은 금액

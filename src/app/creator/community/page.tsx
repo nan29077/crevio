@@ -117,7 +117,7 @@ function CreatorCard({
     >
       {isNew && (
         <div className="absolute -top-2.5 left-4">
-          <span className="rounded-full px-2.5 py-0.5 text-xs font-black text-white" style={{ background: "#dc265c" }}>
+          <span className="rounded-full px-2.5 py-0.5 text-xs font-black text-white" style={{ background: "#cc1f50" }}>
             NEW
           </span>
         </div>
@@ -289,7 +289,7 @@ export default async function CreatorCommunityPage(
           <div className="mb-3 flex items-center gap-2">
             <span
               className="rounded-full px-2.5 py-0.5 text-xs font-black text-white"
-              style={{ background: "#dc265c" }}
+              style={{ background: "#cc1f50" }}
             >
               NEW
             </span>
@@ -345,7 +345,7 @@ export default async function CreatorCommunityPage(
         <Link
           href="/creator/social"
           className="mt-3 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-black text-white transition hover:opacity-80"
-          style={{ background: "#dc265c" }}
+          style={{ background: "#cc1f50" }}
         >
           내 SNS 계정 관리 →
         </Link>

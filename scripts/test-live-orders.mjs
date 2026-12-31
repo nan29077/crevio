@@ -1100,6 +1100,42 @@ test("파트너 가입비 100만원에 상품권 여러 장을 쓴 뒤 서비스
   assert.equal(getDb().gift_cards.find(c => c.id === verified.data.id).balance, 47000);
   assert.equal(getDb().service_orders.filter(o => o.status === "paid").length, 2);
 }));
+test("유효기간이 지난 상품권으로 낸 이용대금을 환불해도 상품권이 되살아나지 않는다", () => {
+  tx((d) => {
+    const { refundOrder } = load("lib/service-payment/core");
+    const card = { id: "gift-refund", owner_id: d.profiles[0].id };
+    d.gift_cards.push(card);
+    const paid = (id) => ({ id, order_no: id, user_id: d.profiles[0].id, status: "paid", method: "gift_card", payment_id: null, gift_card_usages: [{ gift_card_id: card.id, amount: 1000, provider_tx_id: null }] });
+    Object.assign(card, { status: "used", balance: 0, expires_at: "2000-01-01T00:00:00.000Z" });
+    assert.ok(refundOrder(d, paid("expired"), { reason: null, actorId: null }).ok);
+    assert.deepEqual([card.status, card.balance], ["expired", 1000]);
+    Object.assign(card, { status: "used", balance: 0, expires_at: null });
+    assert.ok(refundOrder(d, paid("valid"), { reason: null, actorId: null }).ok);
+    assert.equal(card.status, "active");
+    // 장부에 없는 시험용 카드를 치운다.
+    d.gift_cards = d.gift_cards.filter((c) => c !== card);
+    d.gift_card_transactions = d.gift_card_transactions.filter((t) => t.gift_card_id !== card.id);
+  });
+});
+test("다른 크리에이터의 채널은 내 쇼츠에 연결하거나 연결을 끊을 수 없다", async () => {
+  const { saveShortsLinkAction, deleteYoutubeChannelAction } = load("./actions/commerce-actions");
+  const form = (o) => { const fd = new FormData(); for (const k in o) fd.set(k, o[k]); return fd; };
+  const owner = getDb().profiles.find((p) => p.role === "creator" && p.is_partner);
+  const other = { ...owner, id: "creator-other" };
+  tx((d) => { d.creator_youtube_channels.push({ id: "ch-owner", creator_id: owner.id, channel_name: "채널", channel_url: "https://youtube.com/@a" }); });
+  const save = (title) => saveShortsLinkAction({}, form({ shorts_url: "https://youtu.be/abcdefghijk", title, channel_id: "ch-owner" }));
+  const linked = (title) => getDb().creator_shorts_links.find((l) => l.title === title).channel_id;
+  current = owner;
+  assert.ok((await save("mine")).ok);
+  current = other;
+  assert.ok((await save("theirs")).ok);
+  assert.equal(linked("theirs"), null);
+  await deleteYoutubeChannelAction(form({ id: "ch-owner" }));
+  assert.equal(linked("mine"), "ch-owner");
+  current = owner;
+  await deleteYoutubeChannelAction(form({ id: "ch-owner" }));
+  assert.equal(linked("mine"), null);
+});
 test("PG 심사 영상 구매는 승인 후에만 지급하고 가격 변경과 중복 승인을 차단한다", async () => {
   reviewMode();
   const { purchaseMarketAction } = load("lib/actions/shorts-market-actions");

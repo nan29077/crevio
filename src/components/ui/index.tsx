@@ -120,7 +120,7 @@ export function Label({
   return (
     <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-gray-600">
       {children}
-      {required && <span className="ml-0.5 text-red-500">*</span>}
+      {required && <span className="ml-0.5 text-red-600">*</span>}
     </label>
   );
 }

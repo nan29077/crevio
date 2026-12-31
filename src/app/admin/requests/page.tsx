@@ -38,7 +38,7 @@ function DeadlineCountdown({ deadline }: { deadline: string }) {
   const end = new Date(deadline);
   const diffMs = end.getTime() - now.getTime();
   const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  if (diffDays < 0) return <span className="text-xs text-red-500 font-semibold">마감됨</span>;
+  if (diffDays < 0) return <span className="text-xs text-red-600 font-semibold">마감됨</span>;
   if (diffDays <= 7) {
     return <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700">D-{diffDays} 임박</span>;
   }

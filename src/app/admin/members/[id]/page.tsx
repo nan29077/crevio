@@ -273,7 +273,7 @@ export default async function MemberDetailPage(
                       <div className="text-sm text-gray-700">{walletTxLabel(t)}</div>
                       <div className="text-xs text-gray-500">{ago(t.created_at)}</div>
                     </div>
-                    <span className={`text-sm font-bold ${t.amount >= 0 ? "text-green-600" : "text-red-500"}`}>
+                    <span className={`text-sm font-bold ${t.amount >= 0 ? "text-green-700" : "text-red-600"}`}>
                       {t.amount >= 0 ? "+" : ""}{formatKRW(t.amount)}
                     </span>
                   </div>
@@ -361,7 +361,7 @@ export default async function MemberDetailPage(
                       <div className="text-sm text-gray-700">{POINT_TX_TYPE_LABELS[t.type] ?? t.type}{t.memo ? ` · ${t.memo}` : ""}</div>
                       <div className="text-xs text-gray-500">{ago(t.created_at)}</div>
                     </div>
-                    <span className={`text-sm font-bold ${t.amount > 0 ? "text-green-600" : "text-orange-600"}`}>
+                    <span className={`text-sm font-bold ${t.amount > 0 ? "text-green-700" : "text-orange-600"}`}>
                       {t.amount > 0 ? "+" : ""}{formatPoint(t.amount)}
                     </span>
                   </div>

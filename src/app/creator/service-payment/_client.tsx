@@ -877,7 +877,7 @@ export function ServicePaymentClient({ data }: { data: ServicePaymentPageData })
               <button type="button" onClick={() => setCancelTarget(null)} className="h-11 rounded-xl border border-gray-200 text-sm font-semibold text-gray-600 hover:bg-accent-50">
                 닫기
               </button>
-              <button type="button" onClick={confirmCancel} disabled={pending} className="h-11 rounded-xl bg-red-500 text-sm font-extrabold text-white hover:bg-red-600 disabled:opacity-40">
+              <button type="button" onClick={confirmCancel} disabled={pending} className="h-11 rounded-xl bg-red-600 text-sm font-extrabold text-white hover:bg-red-700 disabled:opacity-40">
                 {busy === "cancel" ? "취소 중..." : "주문 취소"}
               </button>
             </div>

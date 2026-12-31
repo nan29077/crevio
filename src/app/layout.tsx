@@ -3,6 +3,7 @@ import { BRAND_EN, BRAND_NAME, BRAND_SLOGAN } from "@/lib/brand";
 import { previewOrigin } from "@/lib/preview";
 import { beforeGateway, fullReview, pgReview } from "@/lib/payment/provider";
 import { PaymentReview } from "@/components/payment-review";
+import "./pretendard.css";
 import "./globals.css";
 
 // 폴백 포트는 package.json 의 dev/start 스크립트 포트(3070)와 일치시킨다.
@@ -93,7 +94,6 @@ export default function RootLayout({
     // 브라우저 확장 프로그램이 html과 body에 붙이는 속성은 화면 오류로 보지 않는다.
     <html lang="ko" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {process.env.NODE_ENV === "development" && <script dangerouslySetInnerHTML={{ __html: IGNORE_EXTENSIONS }} />}
       </head>
       <body className="min-h-screen antialiased" suppressHydrationWarning>

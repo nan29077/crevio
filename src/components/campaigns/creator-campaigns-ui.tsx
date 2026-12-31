@@ -226,7 +226,7 @@ function Stepper({ currentStep, rejected }: { currentStep: number; rejected?: bo
                 className={[
                   "h-7 w-7 rounded-full border-2 flex items-center justify-center text-xs font-bold",
                   done ? "bg-accent-600 border-accent-500 text-white" :
-                  stepRejected ? "bg-red-500 border-red-500 text-white" :
+                  stepRejected ? "bg-red-600 border-red-500 text-white" :
                   active ? "bg-white border-accent-500 text-accent-600" :
                   "bg-white border-gray-300 text-gray-500",
                 ].join(" ")}
@@ -490,8 +490,7 @@ export function CreatorCampaignsUI({
             <p className="mt-0.5 text-sm text-gray-500 line-clamp-2">{c.description}</p>
             <div className="mt-2 flex flex-wrap gap-2 text-xs text-gray-500">
               <span>{CAMPAIGN_TYPE_LABELS[c.campaign_type]}</span>
-              <span>·</span>
-              <span>{c.platforms.map((p) => PLATFORM_LABELS[p]).join(", ")}</span>
+              {c.platforms.length > 0 && <><span>·</span><span>{c.platforms.map((p) => PLATFORM_LABELS[p]).join(", ")}</span></>}
               {participationType === "deploy" && c.distribution_count > 0 && (
                 <><span>·</span><span>배포 {c.distribution_count}건</span></>
               )}
@@ -591,8 +590,7 @@ export function CreatorCampaignsUI({
             <p className="mt-0.5 text-sm text-gray-500 line-clamp-2">{c.description}</p>
             <div className="mt-2 flex flex-wrap gap-2 text-xs text-gray-500">
               <span>{CAMPAIGN_TYPE_LABELS[c.campaign_type]}</span>
-              <span>·</span>
-              <span>{c.platforms.map((p) => PLATFORM_LABELS[p]).join(", ")}</span>
+              {c.platforms.length > 0 && <><span>·</span><span>{c.platforms.map((p) => PLATFORM_LABELS[p]).join(", ")}</span></>}
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-2 sm:block sm:text-right">
@@ -681,7 +679,7 @@ export function CreatorCampaignsUI({
             </div>
             <div className="flex justify-between">
               <span className="text-gray-500">플랫폼</span>
-              <span className="font-medium text-gray-800">{c.platforms.map((p) => PLATFORM_LABELS[p]).join(", ")}</span>
+              <span className="font-medium text-gray-800">{c.platforms.map((p) => PLATFORM_LABELS[p]).join(", ") || "없음"}</span>
             </div>
             {ptype === "deploy" && c.distribution_count > 0 && (
               <div className="flex justify-between">
@@ -766,7 +764,7 @@ export function CreatorCampaignsUI({
                 <DetailRow label="업종" value={c.industry} />
                 <DetailRow
                   label="웹사이트"
-                  value={c.website_url ? <a href={c.website_url} target="_blank" rel="noreferrer" className="text-accent-600 underline break-all">{c.website_url}</a> : undefined}
+                  value={c.website_url && !isWebUrl(c.website_url) ? c.website_url : c.website_url ? <a href={c.website_url} target="_blank" rel="noreferrer" className="text-accent-600 underline break-all">{c.website_url}</a> : undefined}
                 />
                 <DetailRow label="캠페인 제목" value={c.title} />
                 <DetailRow label="유형" value={CAMPAIGN_TYPE_LABELS[c.campaign_type]} />
@@ -1072,7 +1070,7 @@ export function CreatorCampaignsUI({
           {participation?.status === "completed" && (
             <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-center">
               <div className="flex justify-center mb-1.5">
-                <PartyPopper size={28} className="text-green-600" strokeWidth={1.5} />
+                <PartyPopper size={28} className="text-green-700" strokeWidth={1.5} />
               </div>
               <div className="text-sm font-bold text-green-800">캠페인 완료!</div>
               <div className="mt-1 text-xs text-green-700">

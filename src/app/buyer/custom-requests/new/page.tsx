@@ -78,7 +78,7 @@ function ChipToggle({
 
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   const id = useId();
-  const caption = <>{label}{required && <span className="ml-1 text-accent-500">*</span>}</>;
+  const caption = <>{label}{required && <span className="ml-1 text-accent-600">*</span>}</>;
   const className = "block text-sm font-semibold text-gray-800 mb-2";
   // 입력칸이 하나면 이름을 직접 연결하고, 버튼 여러 개면 묶음의 이름으로 읽히게 한다.
   if (isValidElement<{ id?: string }>(children) && (children.type === TextInput || typeof children.type === "string" && ["select", "textarea"].includes(children.type))) {

@@ -21,8 +21,8 @@ const STATUS_CONFIG: Record<CustomRequestStatus, { label: string; cls: string }>
 
 const PLATFORM_COLORS: Record<string, string> = {
   TikTok:    "bg-gray-900 text-white",
-  Instagram: "bg-pink-500 text-white",
-  YouTube:   "bg-red-500 text-white",
+  Instagram: "bg-pink-600 text-white",
+  YouTube:   "bg-red-600 text-white",
   Facebook:  "bg-blue-600 text-white",
 };
 

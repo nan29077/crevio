@@ -32,7 +32,7 @@ export function ReferralCard({ reward, referralCode, referredCount, referralEarn
       {/* 헤더 */}
       <div className="mb-5 flex items-center gap-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl" style={{ background: "rgba(255,99,142,0.15)" }}>
-          <IconUsers size={17} style={{ color: "#dc265c" }} />
+          <IconUsers size={17} style={{ color: "#cc1f50" }} />
         </div>
         <div>
           <div className="font-black text-gray-900">추천인 제도</div>
@@ -44,7 +44,7 @@ export function ReferralCard({ reward, referralCode, referredCount, referralEarn
       <div className="mb-4 rounded-xl px-4 py-3" style={{ background: "rgba(255,99,142,0.10)", border: "1px solid rgba(255,99,142,0.25)" }}>
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#6c6574" }}>1인 추천 수당</span>
-          <span className="text-lg font-black" style={{ color: "#dc265c" }}>{reward.toLocaleString("ko-KR")}원</span>
+          <span className="text-lg font-black" style={{ color: "#cc1f50" }}>{reward.toLocaleString("ko-KR")}원</span>
         </div>
       </div>
 
@@ -55,7 +55,7 @@ export function ReferralCard({ reward, referralCode, referredCount, referralEarn
           <div className="mt-0.5 text-xs" style={{ color: "#6c6574" }}>추천 가입</div>
         </div>
         <div className="rounded-xl p-3 text-center" style={{ background: "#f4f2f6", border: "1px solid #f4f2f6" }}>
-          <div className="flex items-center justify-center gap-0.5 text-base font-extrabold sm:text-2xl" style={{ color: "#dc265c" }}>
+          <div className="flex items-center justify-center gap-0.5 text-base font-extrabold sm:text-2xl" style={{ color: "#cc1f50" }}>
             <IconDollarSign size={18} className="hidden sm:block" />
             {referralEarnings.toLocaleString()}
           </div>
@@ -67,7 +67,7 @@ export function ReferralCard({ reward, referralCode, referredCount, referralEarn
       <div className="mb-3">
         <div className="mb-1.5 text-xs font-bold uppercase tracking-widest" style={{ color: "#6c6574" }}>내 추천 코드</div>
         <div className="flex items-center rounded-xl px-4 py-2.5" style={{ background: "#f4f2f6", border: "1px solid #f4f2f6" }}>
-          <span className="flex-1 font-mono text-lg font-black tracking-widest" style={{ color: "#dc265c" }}>
+          <span className="flex-1 font-mono text-lg font-black tracking-widest" style={{ color: "#cc1f50" }}>
             {referralCode}
           </span>
         </div>
@@ -85,7 +85,7 @@ export function ReferralCard({ reward, referralCode, referredCount, referralEarn
           className="flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition-all"
           style={copied
             ? { background: "rgba(16,185,129,0.2)", border: "1px solid rgba(16,185,129,0.4)", color: "#10b981" }
-            : { background: "rgba(255,99,142,0.15)", border: "1px solid rgba(255,99,142,0.35)", color: "#dc265c" }
+            : { background: "rgba(255,99,142,0.15)", border: "1px solid rgba(255,99,142,0.35)", color: "#cc1f50" }
           }
         >
           {copied ? (

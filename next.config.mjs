@@ -63,6 +63,11 @@ const nextConfig = {
         }],
       },
       {
+        // 폴더 이름에 버전이 있어 내용이 바뀌지 않는다.
+        source: "/fonts/pretendard-1.3.9/(.*)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
         source: "/_next/static/(.*)",
         headers: [{ key: "Cache-Control", value: development ? "no-store" : "public, max-age=31536000, immutable" }],
       },

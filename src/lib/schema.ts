@@ -36,10 +36,10 @@ export const SOCIAL_PLATFORM_LABELS: Record<string, string> = {
 };
 
 export const SOCIAL_PLATFORM_COLORS: Record<string, { color: string; bg: string }> = {
-  youtube:   { color: "#FF0000", bg: "#FFF0F0" },
+  youtube:   { color: "#D60000", bg: "#FFF0F0" },
   instagram: { color: "#C13584", bg: "#FFF0F8" },
   tiktok:    { color: "#010101", bg: "#F0F0F0" },
-  facebook:  { color: "#1877F2", bg: "#F0F5FF" },
+  facebook:  { color: "#0F63D6", bg: "#F0F5FF" },
 };
 
 export const ALL_SOCIAL_PLATFORMS: Array<"youtube" | "instagram" | "tiktok" | "facebook"> = [

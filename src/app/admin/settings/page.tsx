@@ -279,7 +279,7 @@ export default async function AdminSettingsPage() {
 function Margin({ charge, payout }: { charge: number; payout: number }) {
   const margin = charge - payout;
   return (
-    <div className={`pb-2 text-sm font-semibold ${margin < 0 ? "text-red-700" : "text-green-600"}`}>
+    <div className={`pb-2 text-sm font-semibold ${margin < 0 ? "text-red-700" : "text-green-700"}`}>
       <span className="sm:hidden">건당 회사 수익 </span>
       {margin.toLocaleString()}원{margin < 0 && <span className="block text-xs">지급액이 집행 단가보다 큽니다.</span>}
     </div>

@@ -5,7 +5,7 @@
 :root {
   color-scheme: light;
   --ink: #251f2a;
-  --rose: #ee3569;
+  --rose: #cc1f50;
   --button: linear-gradient(110deg,#ff596e,#f32c68);
   --rule: #ece7ec;
   --muted: #706775;
@@ -77,13 +77,6 @@ input[type="radio"] {
   background: #ff89a2; /* accent-500 */
 }
 
-@font-face {
-  font-family: Pretendard;
-  font-style: normal;
-  font-weight: 45 920;
-  font-display: swap;
-  src: url("/fonts/PretendardVariable.woff2") format("woff2");
-}
 body { font-family: Pretendard, "Malgun Gothic", system-ui, sans-serif; }
 .crevio-brand {
   display: inline-flex;

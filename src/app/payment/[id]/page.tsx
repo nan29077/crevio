@@ -5,6 +5,7 @@ import { Card, LinkButton } from "@/components/ui";
 import { SubmitButton } from "@/components/form";
 import { retryPaymentAction } from "@/lib/actions/payment-actions";
 import { Checkout } from "@/components/checkout";
+import { roleHome } from "@/lib/routes";
 import { hasCheckout } from "@/lib/payment/provider";
 import { PAYMENT_TYPE_LABELS } from "@/lib/labels";
 import { IconCheckCircle } from "@/components/icons";
@@ -38,7 +39,10 @@ export default async function CheckoutPage(
   if (!payment || payment.user_id !== user.id || !hasCheckout(payment)) {
     return (
       <div className="mt-5 grid gap-4">
-        <Card className="text-center text-sm text-gray-500">결제 정보를 찾을 수 없습니다.</Card>
+        <Card className="text-center text-sm text-gray-500">
+          결제 정보를 찾을 수 없습니다.
+          <LinkButton href={roleHome(user.role)} className="mt-5 w-full">내 화면으로 돌아가기</LinkButton>
+        </Card>
       </div>
     );
   }
@@ -83,7 +87,7 @@ export default async function CheckoutPage(
 
       {payment.status === "failed" && (
         <Card className="text-center">
-          <IconXCircle size={48} className="text-red-500 mx-auto" strokeWidth={1.5} />
+          <IconXCircle size={48} className="text-red-600 mx-auto" strokeWidth={1.5} />
           <h2 className="mt-3 text-lg font-bold">결제에 실패했습니다.</h2>
           <p className="mt-1 text-sm text-gray-500">다시 시도해 주세요.</p>
           <div className="mt-5">

@@ -27,7 +27,7 @@ export default async function AdminAiStoryPage() {
       <Card className={configured ? "border-green-200 bg-green-50" : "border-accent-100 bg-accent-50"}>
         <p className="flex items-center gap-2 text-sm font-bold text-gray-800">
           {configured
-            ? <IconCheckCircle size={16} className="text-green-600" />
+            ? <IconCheckCircle size={16} className="text-green-700" />
             : <IconInfo size={16} className="text-accent-600" />}
           {configured ? "동화 제작 의뢰를 받고 있습니다" : "아직 의뢰를 받지 않습니다"}
         </p>

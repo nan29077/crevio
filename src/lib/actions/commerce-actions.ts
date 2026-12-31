@@ -101,7 +101,7 @@ export async function saveCafe24SettingsAction(
 // 최고관리자 — 상품 등록 (카페24 표준 폼)
 // ===========================================================================
 const productSchema = z.object({
-  name: z.string().min(1, "상품명을 입력하세요."),
+  name: z.string().trim().min(1, "상품명을 입력하세요.").max(200, "상품명은 200자 이하로 입력하세요."),
   product_code: z.string().optional(),
   category_id: z.string().optional(),
   retail_price: z.coerce.number().int().min(0).default(0),
@@ -380,7 +380,7 @@ export async function deleteYoutubeChannelAction(fd: FormData): Promise<void> {
       (c) => !(c.id === id && c.creator_id === user.id)
     );
     for (const s of db.creator_shorts_links) {
-      if (s.channel_id === id) s.channel_id = null;
+      if (s.channel_id === id && s.creator_id === user.id) s.channel_id = null;
     }
   });
   revalidatePath("/creator/social");
@@ -399,7 +399,7 @@ export async function saveShortsLinkAction(
   const shortsUrl = String(fd.get("shorts_url") || "").trim();
   const title = String(fd.get("title") || "").trim();
   const contentNote = String(fd.get("content_note") || "").trim();
-  const channelId = String(fd.get("channel_id") || "").trim() || null;
+  const requestedChannel = String(fd.get("channel_id") || "").trim();
   const videoSource = (String(fd.get("video_source") || "self").trim() === "studio"
     ? "studio" : "self") as "self" | "studio";
   const sourceVideoId = String(fd.get("source_video_id") || "").trim() || null;
@@ -416,6 +416,8 @@ export async function saveShortsLinkAction(
     // 유효한 상품 id만 연동
     const validIds = productIds.filter((id) => db.products.some((p) => p.id === id));
     const status = validIds.length > 0 ? "linked" : "draft";
+    // 내 채널만 연결한다.
+    const channelId = db.creator_youtube_channels.find((c) => c.id === requestedChannel && c.creator_id === user.id)?.id ?? null;
     if (editId) {
       const link = db.creator_shorts_links.find(
         (s) => s.id === editId && s.creator_id === user.id

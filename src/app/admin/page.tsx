@@ -118,7 +118,7 @@ export default async function AdminDashboard() {
       {/* 재무 현황 */}
       <div>
         <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-gray-900">
-          <IconBarChart size={16} className="text-green-600" />
+          <IconBarChart size={16} className="text-green-700" />
           재무 현황
         </h2>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -258,7 +258,7 @@ export default async function AdminDashboard() {
                 <Icon size={15} className="shrink-0 text-gray-500" />
                 <span className="flex-1">{label}</span>
                 {badge > 0 && (
-                  <span className="rounded-full bg-red-500 px-2 py-0.5 text-xs font-bold text-white">{badge}</span>
+                  <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">{badge}</span>
                 )}
               </Link>
             ))}

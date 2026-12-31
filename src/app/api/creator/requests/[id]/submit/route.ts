@@ -17,12 +17,12 @@ export async function POST(req: NextRequest, props: { params: Promise<{ id: stri
   const auth = await requireApiPartner();
   if (!auth.ok) return auth.res;
   const { id } = await props.params;
-  const { video_url, message } = await req.json().catch(() => ({}));
+  const { video_url, message } = (await req.json().catch(() => null)) ?? {};
   if (!isWebUrl(video_url) && !(typeof video_url === "string" && UPLOAD_PATH.test(video_url))) {
     return NextResponse.json({ error: "영상 파일을 올리거나 http 또는 https로 시작하는 링크를 입력해 주세요." }, { status: 400 });
   }
 
-  const result = tx((db) => deliverRequest(db, auth.user, id, video_url, typeof message === "string" ? message.trim() : undefined));
+  const result = tx((db) => deliverRequest(db, auth.user, id, video_url, typeof message === "string" ? message.trim().slice(0, 2000) : undefined));
   if (result !== "ok") {
     const [error, status] = ERRORS[result];
     return NextResponse.json({ error }, { status });
